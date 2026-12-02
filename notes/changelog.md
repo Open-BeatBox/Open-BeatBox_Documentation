@@ -4,6 +4,7 @@ Notable changes to the Open-BEATBox manual. Keep entries concise and link to pul
 
 ## Unreleased
 
+- Flashing guide and troubleshooting, from the first bring-up of a complete V3 box: module boards are powered through their DB9 cable, not USB (R316 not fitted); switch the 12 V off before changing DB9 cables; libraries note updated (CAN and LED drivers included, two submodules); main-board revision check (V1 vs V1.1); explicit `--port` when several boards are connected; reset a running board before re-deploying; tell boards apart by `machine.unique_id()`; final check with `SCAN`; new troubleshooting rows.
 - bioRxiv preprint DOI ([10.64898/2026.11.07.765109](https://doi.org/10.64898/2026.11.07.765109)) added to the repositories page and the status page (D5).
 - Zenodo DOIs of release `biorxiv-v1` added to the repositories page, the status page (D5) and `CITATION.cff` (Hardware 10.5281/zenodo.24080048, Software 10.5281/zenodo.24080479, Documentation 10.5281/zenodo.24080481).
 - Repositories page: "Citing Open-BEATBox" section (preprint plus the Zenodo record of the release used; DOI placeholders until the `biorxiv-v1` drafts are published), version table aligned on release `biorxiv-v1`, note on the MATLAB/Arduino implementation and analysis code that are not yet public.

@@ -9,15 +9,23 @@ Every Open-BEATBox module has a small computer (an RP2040 microcontroller) that 
 Flashing is two short operations per board: (1) drag one file onto a USB drive, then (2) run one command. The commands are copied from this page. If a step fails, see {doc}`../troubleshooting`.
 ```
 
-```{admonition} Read this first — current limitation
-:class: warning
-The deployment script copies several third-party libraries (CAN driver, screen driver, LED driver) and the host-protocol package from `micropython/libs/`. In the public Software repository these folders are **not yet populated**, so a fresh clone cannot deploy a module until they are added. This is being resolved ({doc}`../project/status`). Until then, ask the Open-BEATBox team for a complete copy of `micropython/libs/`, or add the libraries yourself (see {doc}`../software/firmware/deploy`).
+```{admonition} Libraries: clone with submodules
+:class: note
+The deployment script copies several libraries from `micropython/libs/`. The CAN driver (`microPython_MCP2515`) and the LED driver (`CircuitPython_PCA9955B`) are included as plain folders in the Software repository. The host-protocol package (`beatbox-protocol`) and the screen driver are Git submodules: clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone. See {doc}`../software/firmware/deploy`.
+```
+
+```{admonition} A module board is powered through its DB9 cable, not through USB
+:class: important
+On the module boards (feeder, lighting, nosepoke, screens, tunnel), the USB-C connector carries **data only**: the link that would let USB power the board (R316 on the lighting, nosepoke, screen and tunnel boards) is not fitted. A module board that is not connected to a powered box is invisible to your computer, even with a good USB cable.
+
+To flash a bare module board, connect it with a DB9 cable to the main module (or to a module that is already connected), with the box's 12 V **switched off**. Then switch the 12 V on and plug in the USB cable.
 ```
 
 ## What you need
 
 - A computer (Windows, macOS or Linux) with **Python 3.11 or newer** — installing it with [conda](https://docs.conda.io/) is the simplest way.
-- A **USB data cable** (not a charge-only cable) that fits your board.
+- A **USB data cable** (not a charge-only cable) that fits your board. Many USB-C and micro-USB cables only charge; if nothing at all appears on your computer, try a cable that has already worked with another board.
+- **Power for each module board**: the main module with its 12 V adapter and one DB9 cable (see the box above).
 - The **Software repository** on your computer: [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software) (`git clone --recurse-submodules …`). A *Download ZIP* or a release archive does not contain the two libraries kept as submodules (`beatbox-protocol` and the screen driver); the Software README lists how to fetch them.
 - The **MicroPython** file for the RP2040 boards, a `.uf2` file from [micropython.org/download](https://micropython.org/download/). The firmware was developed on the *Adafruit Feather RP2040* build (`ADAFRUIT_FEATHER_RP2040-20260406-v1.28.0.uf2` was the one in use), which is compatible with the custom boards.
 
@@ -35,9 +43,14 @@ pip install mpremote
 
 ## Step 1 — Install MicroPython on the board
 
-1. Hold the **BOOT** button on the board and plug in the USB cable (or press **RESET** while holding BOOT). Release the button.
-2. A drive named **RPI-RP2** appears on your computer.
-3. **Drag the `.uf2` file onto that drive.** The board reboots by itself and the drive disappears; the board is now a USB serial device.
+1. With the 12 V **off**, connect the board to the box with a DB9 cable. Switch the 12 V on, then plug the USB cable into the board.
+2. A drive named **RPI-RP2** appears on your computer. A new board with no firmware shows it by itself. A board that already has firmware needs bootloader mode: hold **BOOT**, press and release **RESET**, then release BOOT.
+3. **Drag the `.uf2` file onto that drive.** The board reboots by itself and the drive disappears; the board is now a USB serial device (a new COM port on Windows, `/dev/ttyACM…` on Linux, `/dev/cu.usbmodem…` on macOS).
+
+```{admonition} Never plug or unplug a DB9 cable with the 12 V on
+:class: warning
+The DB9 cables carry 12 V and 5 V as well as the CAN bus. Plugging one in with the power on can connect a supply pin before the ground pin, and with a USB cable also attached the current can briefly return through your computer. Switch the 12 V off, change the cables, then switch it on again. The USB cables can stay connected.
+```
 
 If the drive does not appear, see *Troubleshooting*.
 
@@ -56,6 +69,8 @@ Each module type has its own program. Choose the row for the board in your hand:
 
 The two sensor-only boards (the infrared light curtains and the feeder IR barrier) do not appear in the deployment list: the firmware reads them through the module board they are cabled to.
 
+**Check the main board revision.** The firmware's main module runs on `BB_RPI_shield_V1`, which carries its own RP2040 chip, two USB-C connectors and a microSD slot. An earlier shield (`BB_RPi_shield_V1.1`) has a socket for a separate plug-in board instead of an on-board RP2040 and cannot run this firmware. If you received one, ask your board supplier for a V1.
+
 First check what the command would do (nothing is copied):
 
 ```bash
@@ -69,6 +84,13 @@ python deploy_module.py feeder --as-main --port auto
 ```
 
 `--as-main` installs the program so that it **starts by itself every time the board is powered**. `--port auto` finds the board.
+
+If more than one board is connected to your computer, `--port auto` may pick the wrong one. Give the port yourself instead, for example `--port COM9` on Windows or `--port /dev/ttyACM0` on Linux. On Windows, the Device Manager lists the ports under *Ports (COM & LPT)*; the board you just flashed is the one that appeared last.
+
+```{admonition} Updating a board that is already running its program
+:class: tip
+On a board that is already running an Open-BEATBox program, the copy tool can stop answering part-way. Press the board's **RESET** button just before running the deploy command. If the board stops answering anyway, press RESET and run the same command again.
+```
 
 ````{admonition} Two modules need one extra decision
 :class: important
@@ -87,9 +109,19 @@ Open the board's text console (called the REPL):
 mpremote
 ```
 
-On start-up the board prints a line like `Module initialized: NAME=FEEDER, ID=2`. If you see this, the program is running and the board has the right identity. Press `Ctrl+X` to leave.
+On start-up the board prints a line like `Module initialized: NAME=FEEDER, ID=2`. If you see this, the program is running and the board has the right identity. Press `Ctrl+X` to leave. (The line appears only at start-up, so you miss it if the board started before you opened the console; the `SCAN` check below then confirms the board instead.)
 
 Then **label the board** (module name) before it goes into its housing.
+
+To tell two boards of the same kind apart later (for example the two screen boards), note each board's unique number next to its label. In the console, press `Ctrl+C` to stop the program, then type:
+
+```python
+import machine, binascii; print(binascii.hexlify(machine.unique_id()))
+```
+
+Press the board's **RESET** button afterwards to start the program again. Use this number, not the name the computer shows for the board in bootloader mode: two different boards can show the same name there.
+
+Once all boards are flashed and the box is connected, the final check is the `SCAN` command from the main module: every module you flashed should answer ({doc}`../build/first-power-up`).
 
 ## Recommended order for a complete box
 
@@ -106,9 +138,12 @@ To update a module, repeat Step 2 only (no need to reinstall MicroPython). Note 
 
 | Problem | What to try |
 | --- | --- |
-| No **RPI-RP2** drive | Use a data cable. Hold BOOT while plugging in. Try another USB port. |
+| Nothing at all appears on the computer (no drive, no new port) | The module board has no power: connect it to the box with a DB9 cable and switch the 12 V on (see the box at the top). Then try a USB cable that has already worked with another board, and another USB port. |
+| No **RPI-RP2** drive, but the board appears as a serial port | The board already has firmware: hold BOOT, press and release RESET, release BOOT. |
+| The board disappears from the computer while you work | It lost power through its DB9 cable. Switch the 12 V off, push both ends of the cable fully in (tighten the screws), switch on again. Try another cable if it keeps happening. |
 | `mpremote` not found | `pip install mpremote` inside the activated `bb_mpy` environment. |
-| Script says dependency files are missing | The libraries in `micropython/libs/` are missing — see the warning at the top. |
+| Script says dependency files are missing | The submodules were not fetched: run `git submodule update --init` in the Software repository (see the note at the top). |
 | Script fails half-way | Reset the board and run the command again. |
-| Board does nothing after deployment | Deploy with `--as-main`. Open `mpremote` and read the error message. |
+| A board that was running stops answering after a deploy or `mpremote` command | Press its RESET button, then run the command again. |
+| `--port auto` picks the wrong board | Give the port yourself, for example `--port COM9`. || Board does nothing after deployment | Deploy with `--as-main`. Open `mpremote` and read the error message. |
 | `deploy_module.py: Unknown module` | Check the name in the table above (for example `screenmodule`, with no space or dash). |
