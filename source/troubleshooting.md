@@ -11,6 +11,7 @@ Disconnect power before touching wiring or changing a board. Do not power-cycle 
 
 ### A new board does not show up as a USB drive named RPI-RP2
 
+- A **module board** (feeder, lighting, nosepoke, screen, tunnel) gets its power through its DB9 cable, not through USB: connect it to the box (12 V off while you connect, then on) before plugging in the USB cable. See {doc}`hardware/flashing-cards`.
 - Use a **data** USB cable, not a charge-only cable.
 - Put the board in bootloader mode: hold the **BOOT** button while pressing **RESET** (or powering it), then release. Some boards need *RESET* pressed twice quickly.
 - From a board that is already running MicroPython, `machine.bootloader()` in the REPL, or `mpremote bootloader` from your PC, restarts it in bootloader mode.
@@ -21,7 +22,7 @@ Disconnect power before touching wiring or changing a board. Do not power-cycle 
 
 ### "Some dependency files are missing" when deploying
 
-The deployment script copies a few third-party libraries by path (CAN driver, LED driver, screen driver, protocol package). These must be present under `micropython/libs/` in the Software repository. If the folders are empty, the repository was cloned without them — see the open point in {doc}`project/status`.
+The deployment script copies a few third-party libraries by path (CAN driver, LED driver, screen driver, protocol package) from `micropython/libs/` in the Software repository. The CAN and LED drivers are included as plain folders; the protocol package and the screen driver are Git submodules. If their folders are empty, the repository was cloned without submodules: run `git submodule update --init` in it.
 
 ### The board is flashed but the module does nothing
 
@@ -32,7 +33,8 @@ The deployment script copies a few third-party libraries by path (CAN driver, LE
 
 ### `SCAN` finds nothing, or only some modules
 
-- Check each module's **power** (5 V and 12 V are distributed from the main module) and the **cables between modules**: a loose connector is the most common cause.
+- Check that **every module board was flashed** ({doc}`hardware/flashing-cards`). A board without firmware does nothing on the bus, even if its screen or LEDs light up: power alone can light a screen's backlight.
+- Check each module's **power** (5 V and 12 V are distributed from the main module) and the **cables between modules**: a loose connector is the most common cause. Switch the 12 V off before you plug or unplug any DB9 cable.
 - Each module has a CAN LED; the `LED` command toggles it so you can tell a module is alive.
 - Known issue: the main module can drop CAN messages when too many arrive at once (for instance the replies to a broadcast `SCAN`). Run `SCAN` again, or query modules one by one with `STATUS <module>`.
 
