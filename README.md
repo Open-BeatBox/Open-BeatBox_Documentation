@@ -34,14 +34,16 @@ Open-BeatBox_Documentation/
 ├── source/             the manual: Markdown (MyST) built with Sphinx and the Furo theme
 │   ├── index.md        landing page and navigation
 │   ├── overview.md, how-it-works.md, getting-started.md, glossary.md, troubleshooting.md
-│   ├── build/          build guide: BOM, fabrication, safety, assembly, first power-up
-│   │   └── assembly-tutorials/   module assembly tutorials, conventions and the Master BOM
+│   ├── build/          build guide: BOM, quantities, fabrication, safety, assembly, first power-up
+│   │   ├── assembly-tutorials/   module assembly tutorials, conventions and the Master BOM
+│   │   └── quantities/           inputs and generated tables of the quantity planner (4, 8, 12 boxes)
 │   ├── hardware/       modules, circuit boards, mechanical files, ordering, flashing
 │   ├── software/       PC application, stages, configuration, data, firmware, CAN protocol
 │   ├── protocols/      behavioural protocols
 │   ├── project/        repositories, status and open points
 │   └── _static/        logo, stylesheet, small images used by the manual
 ├── notes/              maintainers' notes: changelog, content style, contributing, project-requirements template
+├── tools/              quantity_planner.py: generates the quantity tables (standard library only)
 ├── assets/             full-size media: CAD renders, photographs, logos, slides
 ├── requirements.txt    Python packages needed to build the manual
 └── LICENSE
@@ -67,6 +69,8 @@ python -m sphinx -b html source _build/html
 ```
 
 Then open `_build/html/index.html` in a browser. Add `-d <doctrees>` to keep the Sphinx cache outside the output folder. The build should end with *build succeeded* and **no warnings**.
+
+The tables of the quantity planner page are generated files. After changing the Master BOM, a tutorial's parts table or the planner's inputs, run `python tools/quantity_planner.py`; `python tools/quantity_planner.py --check` verifies that they are up to date.
 
 ## Citing
 

@@ -68,7 +68,8 @@ The previous generation of the box (**V2**) used an Arduino Mega as its main con
 - During experiments the **PC owns the reward timing**: it runs the feeder motor, watches the pellet sensor, and retries if no pellet appears. As a safety net, the feeder stops the motor by itself after 15 seconds if the "off" command never arrives.
 - The feeder can also deliver a reward **on its own** when asked with a single request (this is what the `FEED` test command does): it turns a fraction of a turn, waits up to 0.5 s for the pellet, and repeats up to **20 times (about 10 seconds)** before reporting an error. The host must never assume a fixed delay.
 - Events such as a screen response or a tunnel crossing are sent with a higher priority than status chatter, so they are not delayed by it.
-- The MicroPython firmware can feel sluggish under heavy load (for example, many infrared events in a very short time). This is a known development item, tracked in {doc}`project/status`.
+- **The times in your data files are taken by the PC**, when the application reads the main module's message, not by the module that saw the event. The messages carry no time of their own. The developers measured the resulting delay on V0.0.rc: about 50 ms typically, with a spread of more than 100 ms and occasional delays of several hundred. They conclude that event times have a resolution of the order of 100 ms ({doc}`software/data-output`).
+- The main module can lose a CAN message when several arrive together (one lost in 54 in the developers' V0.0.rc measurement). A lost message can be a lost behavioural event. Both points are on the developers' roadmap and tracked in {doc}`project/status`.
 
 ## Two ways to talk to the main module
 

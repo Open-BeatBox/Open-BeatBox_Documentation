@@ -33,6 +33,10 @@ All electronics share one design philosophy:
 | {ref}`Lighting <module-lighting>` | `BB_lighting_V1` | `0x6` | White, red and infrared lighting |
 | {ref}`Tunnel / photobeam gate <module-tunnel>` | `BB_tunnel_V1`, `BB_IR_light_curtain_V2_38k` ×2 | `0x7` | Detects entering and leaving, and direction |
 
+## State of the design files
+
+The designers declared the **electronics files final** on 4 December 2026 (one last change to the main-module board); boards from the final files have not been manufactured yet. The **mechanical files are not final**: a last pass is under way. See {ref}`pcbs-status`, {doc}`mechanical` and {doc}`../project/status`.
+
 ## Before module assembly
 
 Boards must be flashed **before** they are installed in a module. Start with {doc}`flashing-cards`.
@@ -44,6 +48,7 @@ Two mechanical generations are published (**V2** and **V3**); the electronics in
 ## Where to go next
 
 - Which board is which, what is on it, and how many do I need? → {doc}`pcbs`
+- How many boards and components for several boxes? → {doc}`../build/quantities`
 - How do I order the boards? → {doc}`ordering-pcbs`
 - Which file do I print or cut? → {doc}`mechanical`
 - How do I build a module? → {doc}`../build/assembly`

@@ -27,7 +27,22 @@ Each repository carries its own `LICENSE` file, which is authoritative for that 
 
 - The **website** repository contains the website and a *Git submodule* `docs/` that points to the **Documentation** repository, which also holds the assembly tutorials and the Master BOM. Cloning the website with `--recurse-submodules` fetches both.
 - Publishing builds the manual with Sphinx and the website with Next.js, and deploys both together to GitHub Pages. See {doc}`../contributing`.
-- The **Hardware**, **Software** and **Firmware** repositories are independent: the manual links to them and describes them, but does not include their files.
+- The **Hardware**, **Software** and **Firmware** repositories are independent: the manual links to them and describes them, but does not include their files. One exception since December 2026: unmodified copies of the eight boards' `bom.csv` files are kept with the manual (`source/build/quantities/board-boms/`, with the source commit) so that the {doc}`quantity planner <../build/quantities>` can be rebuilt from this repository alone.
+
+## Where development happens
+
+The design and the code are developed by the designers and developers at the ICM on their own GitLab, in two repositories, and reach the GitHub repositories above by releases:
+
+| Developers' repository (ICM GitLab) | Holds | Published on GitHub as |
+| --- | --- | --- |
+| `burguiere_beatbox_website` | Electronics (`03_ECAD_files/`) and mechanics (`02_CAD_files/`) | Open-BeatBox_Hardware (`electronics/`, `mechanical/`) |
+| `burguiere_beatbox` | PC application and firmware (`04_code/pc_app/`, `04_code/micropython/`), the developers' roadmap, their contributing rules and their test records (`07_tests_and_measurements/`) | Open-BeatBox_Software (`pc_app/`, `micropython/`) |
+
+Things that live in one place only:
+
+- The **Master BOM** and the **assembly tutorials** are in this Documentation repository. The `05_BOM` folders of the developers' repositories are empty templates.
+- The **developer documents of V0.0.rc** (boards guide, host link, bench guide, roadmap, rig validation) are Markdown files in the developers' software repository. They reach GitHub with the next Software release; until then this manual summarises them ({ref}`software-v00rc`).
+- The **`beatbox-protocol`** library is a separate public repository on GitLab; from V0.0.rc the CAN and LED drivers are the project's forks on GitHub ({doc}`../software/firmware/deploy`).
 
 ## Which version does this manual describe?
 
@@ -40,7 +55,15 @@ This manual was last aligned with the following states of the repositories:
 | Open-BeatBox_Documentation (this manual, assembly tutorials and Master BOM) | release `biorxiv-v1` | 2026-11-03 |
 | Open-BeatBox_Firmware | `main` (pointer to the Software repository; no code, no release) | 2026-11-03 |
 
-When you build a box, record the version of each repository you used. The software and CAN protocol are still evolving ({doc}`status`).
+Since 17 December 2026 the manual also describes two states of the developers' repositories that are **not yet released on GitHub**. They are marked as such wherever they appear:
+
+| Developers' reference | What it is | Date | Where the manual uses it |
+| --- | --- | --- | --- |
+| Electronics, commit `3732b3de06b0492acb5cdbed768535dbfaff7d20` | The board files the designers declare final. One change from the published Hardware files: the main-module board | 2026-12-04 | {ref}`pcbs-status`, {doc}`../build/quantities`, {doc}`../hardware/ordering-pcbs` |
+| Software and firmware, tag `V0.0.rc`, commit `d739cb2e27d4a34e2d4f709d5b1369927a6831e6` | The developers' version "ready for extensive testing" | 2026-12-09 | Notes marked *From V0.0.rc* ({ref}`software-v00rc`) |
+| Mechanics | **Not final**: a last pass is under way | — | {doc}`../hardware/mechanical` |
+
+When you build a box, record the version of each repository you used, and for the boards the commit of the files you ordered from. The software and CAN protocol are still evolving ({doc}`status`).
 
 ## Citing Open-BEATBox
 

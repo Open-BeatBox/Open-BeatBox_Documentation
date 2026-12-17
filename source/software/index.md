@@ -11,7 +11,15 @@ A third, smaller piece, the **validation command-line tool**, lets you test the 
 
 ```{admonition} Development version
 :class: warning
-The software is an **ongoing development version**. Interfaces, CAN payloads and the host protocol are still moving, and the repository roadmap lists known issues (handshake reliability, dropped CAN messages under load, performance). Always note the software version you used with your data. See {doc}`../project/status`.
+The software is an **ongoing development version**. Interfaces, CAN payloads and the host protocol are still moving, and the developers' roadmap lists known issues (CAN messages lost on the main module, event times stamped by the PC with a resolution of about 100 ms, performance). Always note the software version you used with your data. See {doc}`../project/status`.
+```
+
+```{admonition} Two versions are described in this manual
+:class: important
+- The **published release** on GitHub, `biorxiv-v1`. The commands in this manual work on it.
+- The developers' version **V0.0.rc** (tag `V0.0.rc` on the ICM GitLab, 9 December 2026, described by them as "ready for extensive testing"). It reaches the GitHub repository with the next release. Where it differs, the page says so in a note marked **From V0.0.rc**; the list is in {ref}`software-v00rc`.
+
+The V0.0.rc notes are written from the tagged source files. They were not obtained by the manual's maintainers running V0.0.rc on a box.
 ```
 
 ## Which page do I need?
@@ -74,6 +82,35 @@ configuration
 data-output
 firmware/index
 development
+```
+
+(software-v00rc)=
+## What V0.0.rc changes
+
+Each line was checked in the files of tag `V0.0.rc`; the file is named so that you can check it too.
+
+| Area | Published release (`biorxiv-v1`) | From V0.0.rc | Where to read |
+| --- | --- | --- | --- |
+| Deploying a board | `python deploy_module.py <module> --as-main` | `python tools/deploy_module.py --role <ROLE>`; the board stores its role in `board_id.json`; `--role ALL` walks through every board | {ref}`flashing-v00rc`, {ref}`deploy-v00rc` |
+| Left and right screens | One line edited in `screenmodule.py` | Roles `SCREEN_LEFT` and `SCREEN_RIGHT`, no file to edit | {ref}`flashing-v00rc` |
+| `mpremote` | Installed by hand with pip | Installed with the `bb_mpy` environment (`micropython/environment.yml`) | {doc}`../hardware/flashing-cards` |
+| Libraries | Two Git submodules, two plain folders | Four Git submodules; the CAN and LED drivers are the project's forks on GitHub | {doc}`firmware/deploy` |
+| What a board runs | Not recorded | Each deploy writes a build identifier, the Git revision and the date on the board (`deploy.json`); the board prints them when it starts | {ref}`flashing-v00rc` |
+| Handshake | A handshake that sometimes failed was a known problem on the roadmap | Confirmed in both directions; the application waits up to 10 s, so *Connect* works while the main module is starting; the main module reports its protocol version, build and MicroPython version | {doc}`pc-app`, {doc}`firmware/architecture` |
+| Lost connection | No dedicated handling | A *Serial connection lost* window; the experiment is stopped and the event is written in the CSV file | {doc}`pc-app` |
+| Experiment settings | One `experiment.cfg` inside the application folder | Each experiment folder has its own `experiment.cfg`; the packaged file is only the starting point and is never modified | {doc}`configuration` |
+| Result files | Written in the folder you chose | Each start creates a **session folder** inside the experiment folder, with a read-only copy of the settings and the CSV files | {doc}`data-output` |
+| A wrong setting | The stage refuses to start | The message also names the file and the parameter | {doc}`configuration` |
+| Screen patterns | The screens number the patterns differently from the application, so some patterns are drawn as others | The screens use the application's codes; the developers checked each pattern on both screens | {doc}`firmware/cli`, {doc}`../project/status` (F4) |
+| Tunnel beams | A beam cut for less than 10 ms can stay reported as broken | Corrected; the specification of the beam messages matches the code | {doc}`firmware/can-intermodule-protocol` |
+| Start-up options | `--n-trials`, `--inter-trial-interval`, `--from-config-file`, `--pins-config-file` exist | Removed; `--protocol` added (leave it at its default) | {doc}`install` |
+| Start with Python | `python -m beatbox.gui.arduino_control_app` | `python -m beatbox.gui.app` (the `beatbox` command is unchanged) | {doc}`install` |
+| Serial delay on Linux | Not handled | The application sets the FTDI latency timer to 1 ms at connection and writes the value in the CSV file. Not handled on Windows and macOS | {doc}`pc-app` |
+| Timing measurements | — | Bench tools (`tools/bench_pc.py`, `doc/bench.md`) and the developers' measurements and rig validation (`07_tests_and_measurements/`) | {doc}`development` |
+
+```{admonition} One animal per window
+:class: warning
+The start dialog asks for the animal's details once, and the application gives the **same** details to every box of the window. With `--n-devices 2` or more, every box writes the same animal and box number in its files. This is true of V0.0.rc (the developers list it as their first item to fix) and of the published release. **Until it is fixed, start one application per box.**
 ```
 
 ## Overview of the flow

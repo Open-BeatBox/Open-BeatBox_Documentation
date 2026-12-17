@@ -4,7 +4,7 @@
 
 ```{admonition} Requirements
 :class: important
-- The main module must be deployed with **`CLI_MODE = True`** ({doc}`deploy`). In that mode the PC application cannot connect.
+- The main module must be deployed with **`CLI_MODE = True`** ({doc}`deploy`). In that mode the PC application cannot connect. From V0.0.rc, deploy it with `python tools/deploy_module.py --role MAIN --port auto` after editing the switch.
 - The PC needs Python with `pyserial` (the `bb_mpy` conda environment has it).
 - This tool is a development and validation tool: it is not used during an experiment.
 ```
@@ -52,9 +52,9 @@ Commands are case-insensitive. `[module]` is an optional leading module name (`F
 | --- | --- | --- |
 | `SCAN` | broadcast | Every module announces itself (`FOUND_…`) |
 | `STATUS [module]` | broadcast | Ask for status: `INIT`, `IDLE`, `ACTIVE` or `ERROR` |
-| `RESET [module] [delay_ms]` | broadcast | Reset a module, optionally after a delay |
+| `RESET [module] [delay_ms]` | broadcast | Ask a module to reset, optionally after a delay. The modules only print the request; they do not restart |
 | `LED [module]` | generic | Toggle the module's CAN LED (identify a board) |
-| `FEED [module]` | feeder | Deliver **one reward**; the feeder retries up to 20 times by itself |
+| `FEED [module]` | feeder | Deliver **one reward**; the feeder retries up to 20 times by itself (1/25 of a turn each time) |
 | `REWARD [module] ON\|OFF` | feeder | Run the feeder motor directly (maintenance). Stops by itself after 15 s |
 | `REWARDSTATUS [module]` | feeder | Read whether a pellet is present |
 | `BEAM [module]` | nosepoke | Read the nosepoke beam |
@@ -72,6 +72,10 @@ Commands are case-insensitive. `[module]` is an optional leading module name (`F
 
 ### Screen pattern numbers (as accepted by the screen program)
 
+The numbers depend on the firmware version on the screen boards.
+
+**Published release (`biorxiv-v1`):**
+
 | Id | Pattern |
 | ---: | --- |
 | 0 | Black |
@@ -82,6 +86,21 @@ Commands are case-insensitive. `[module]` is an optional leading module name (`F
 | 5 | Grid |
 | 6 | Diagonal (top-right to bottom-left) |
 | 7 | Diagonal (top-left to bottom-right) |
+
+**From V0.0.rc** the screens use the same codes as the PC application:
+
+| Id | Pattern |
+| --- | --- |
+| `0x0` (0) | Black |
+| `0x1` (1) | Blink: white, then black, alternating every 200 ms |
+| `0x2` (2) | Horizontal lines |
+| `0x4` (4) | Vertical lines |
+| `0x6` (6) | Grid |
+| `0x8` (8) | Diagonal (top-right to bottom-left) |
+| `0x9` (9) | Diagonal (top-left to bottom-right) |
+| `0xF` (15) | White |
+
+Any other value is ignored: the screen keeps its image and sends no acknowledgement. Note that the same number can mean two different patterns in the two versions (for example `1`, `2` and `4`): check which firmware your screens run before judging a result.
 
 ### Raw frames
 

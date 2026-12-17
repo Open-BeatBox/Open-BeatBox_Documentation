@@ -22,11 +22,12 @@ Disconnect power before touching wiring or changing a board. Do not power-cycle 
 
 ### "Some dependency files are missing" when deploying
 
-The deployment script copies a few third-party libraries by path (CAN driver, LED driver, screen driver, protocol package) from `micropython/libs/` in the Software repository. The CAN and LED drivers are included as plain folders; the protocol package and the screen driver are Git submodules. If their folders are empty, the repository was cloned without submodules: run `git submodule update --init` in it.
+The deployment script copies a few third-party libraries by path (CAN driver, LED driver, screen driver, protocol package) from `micropython/libs/` in the Software repository. The CAN and LED drivers are included as plain folders; the protocol package and the screen driver are Git submodules. If their folders are empty, the repository was cloned without submodules: run `git submodule update --init` in it. From V0.0.rc all four are submodules, and the same command fetches them.
 
 ### The board is flashed but the module does nothing
 
-- The module runs the program saved as `main.py`. Deploy with `--as-main` (see {doc}`software/firmware/deploy`).
+- Published release: the module runs the program saved as `main.py`. Deploy with `--as-main` (see {doc}`software/firmware/deploy`).
+- From V0.0.rc: the board starts the program of the role stored in its `board_id.json`. A line `[boot] ERROR: …` at start-up means the role is missing or unusable: deploy again with `--role` ({ref}`flashing-v00rc`).
 - Open the REPL (`mpremote`) and look for an error message printed at start-up.
 
 ## Connecting
@@ -43,8 +44,13 @@ The deployment script copies a few third-party libraries by path (CAN driver, LE
 - Confirm the main module is deployed in **V2 emulation** mode (`CLI_MODE = False`), not CLI mode. In CLI mode it speaks text and the application cannot connect.
 - Make sure no other program (a serial terminal, the CLI tool) holds the serial port.
 - The application and the main module both use **921600 baud**. If you changed one of them, change the other to match.
-- Check the wiring of the serial link between the PC and the main module (see {doc}`software/firmware/index`).
-- A failed handshake "inadvertently" is a known item on the roadmap. Restarting the application and power-cycling the main module usually helps.
+- Check the wiring of the serial link between the PC and the main module (see {doc}`software/firmware/index`). On the `BB_RPI_shield_V1` board, use the USB-C connector of the serial link, not the one used for flashing ({ref}`module-main`).
+- Published release: a failed handshake "inadvertently" is a known item on the roadmap. Restarting the application and power-cycling the main module usually helps.
+- From V0.0.rc: the application waits up to 10 seconds for the main module, then reports an error. If it warns about a **`beatbox_protocol` version mismatch**, the application and the main module come from different versions: update the boards, or the application, so that both match ({doc}`software/pc-app`).
+
+### A "Serial connection lost" window appears (from V0.0.rc)
+
+The application lost the main module: the USB cable was unplugged, the main module lost power or restarted, or it stopped answering for 30 seconds. The experiment is stopped and the event is written in the event log. Plug the cable back in, click *Refresh*, then *Connect*, and start again.
 
 ### The application does not list my port
 
@@ -56,7 +62,7 @@ The application looks for known USB-serial identifiers (Arduino, FTDI, CH340, CP
 
 - An empty feeder or a jammed disc is the usual cause. Refill or clear it.
 - In an experiment the application tries again every second and shows a **pellet delivery alert** in the hardware panel while it does. If the alert keeps counting, stop and inspect the feeder.
-- With the test command `FEED`, the feeder tries up to 20 times (one full turn of the disc, about 10 seconds), then reports an error. A new request is accepted even after an error, so you can refill and retry.
+- With the test command `FEED`, the feeder tries up to 20 times (1/25 of a turn each time, about 10 seconds in all), then reports an error. A new request is accepted even after an error, so you can refill and retry.
 - If a single reward often needs more than one attempt, the feeder is running low or the disc is starting to jam.
 
 ### The pellet is delivered but the application does not notice
@@ -67,7 +73,8 @@ The pellet sensor (a small infrared photo-interrupter in the feeder) may be misa
 
 - Check the screen's ribbon / cable seating and the backlight.
 - Use the CLI `PATTERN <screen> <id>` command to test the screen without the application ({doc}`software/firmware/cli`).
-- Pattern identifiers are listed in {doc}`software/configuration`.
+- The pattern numbers for that command are listed in {doc}`software/firmware/cli`; the letters used in the settings file are in {doc}`software/configuration`.
+- **A wrong pattern with the published release is a known fault**, not a wiring problem: in release `biorxiv-v1` the screens number the patterns differently from the application, so some requested patterns are drawn as others. V0.0.rc corrects it ({doc}`project/status`, F4).
 
 ### Responses are not detected
 
@@ -76,28 +83,37 @@ The pellet sensor (a small infrared photo-interrupter in the feeder) may be misa
 
 ### The application is slow when many events arrive
 
-Known limitation of the current MicroPython firmware under heavy event load. It is on the roadmap ({doc}`project/status`).
+Known limitation of the current MicroPython firmware under heavy event load. It is on the roadmap ({doc}`project/status`). The developers measured it on V0.0.rc: the main module's loop takes about 25 ms per round, and an event typically reaches the PC about 50 ms late.
 
 ### My stage never finishes
 
-The stage is complete only when the success rate over the last *n* trials reaches the learning threshold (in S3 and S4, *on each side*). Look at the left and right performance values in the application and at your `n_trials` and `learning_threshold` values ({doc}`software/configuration`).
+The stage is complete only when the success rate over the last *n* trials reaches the learning threshold (in S3 and S3.1, *on each side*). Look at the left and right performance values in the application and at your `n_trials` and `learning_threshold` values ({doc}`software/configuration`).
+
+- **S4 never finishes by itself**: it has no completion rule in the current code. Stop it yourself ({doc}`software/stages`).
+- If you raised `n_trials` in the window during S3 or a later stage, the stage can no longer complete: restart it with the value set in the settings file.
 
 ## Data
 
 ### I cannot find my result files
 
-Files are written in the **experiment folder** you chose with **Select Folder** before pressing *Start Experiment* (the start button stays disabled until you have chosen one). File names contain the animal name, the stage and a timestamp ({doc}`software/data-output`).
+Files are written in the **experiment folder** you chose with **Select Folder** before pressing *Start Experiment* (the start button stays disabled until you have chosen one). File names contain the animal name, the stage and a timestamp ({doc}`software/data-output`). From V0.0.rc they are one level down, in a session folder named `<date>_<time>_<animal>_<box>` inside the experiment folder.
 
 ### Timestamps look wrong
 
 Event timestamps in the logs are relative to the start of the session. The absolute date and time are in the `date` column and come from the PC's clock — check that it is synchronised.
 
+All times are taken by the PC when it reads the message, not when the sensor changed. The developers give a resolution of the order of 100 ms for V0.0.rc, with occasional delays of several hundred milliseconds ({doc}`software/data-output`). A response time that looks 0.1 s too long or too short is within that uncertainty.
+
+### Two boxes wrote the same animal name
+
+With `--n-devices 2` or more, the animal's details entered at start-up are written for every box. Start one application per box ({doc}`software/pc-app`).
+
 ## Reporting a problem
 
 Open an issue in the repository that matches the problem and include:
 
-- the **hardware revision** (for example V3) and module(s) involved;
-- the **software commit** or release, and the MicroPython version;
+- the **hardware revision** (for example V3) and module(s) involved, and for a board the commit of the files it was made from;
+- the **software commit** or release, and the MicroPython version (from V0.0.rc: the `[boot]` lines of the board and the `Versions:` row of the event log);
 - what you did, what you expected, what happened;
 - for a build problem: the item ID and module ID from the BOM, and a photograph.
 

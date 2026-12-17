@@ -11,7 +11,14 @@ Flashing is two short operations per board: (1) drag one file onto a USB drive, 
 
 ```{admonition} Libraries: clone with submodules
 :class: note
-The deployment script copies several libraries from `micropython/libs/`. The CAN driver (`microPython_MCP2515`) and the LED driver (`CircuitPython_PCA9955B`) are included as plain folders in the Software repository. The host-protocol package (`beatbox-protocol`) and the screen driver are Git submodules: clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone. See {doc}`../software/firmware/deploy`.
+The deployment script copies several libraries from `micropython/libs/`. The CAN driver (`microPython_MCP2515`) and the LED driver (`CircuitPython_PCA9955B`) are included as plain folders in the Software repository. The host-protocol package (`beatbox-protocol`) and the screen driver are Git submodules: clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone. From V0.0.rc all four libraries are submodules, fetched by the same commands. See {doc}`../software/firmware/deploy`.
+```
+
+```{admonition} Which version of the software do you have?
+:class: important
+The commands in Steps 2 and 3 are those of the published release of the Software repository (`biorxiv-v1`), where the deployment script is `micropython/deploy_module.py`.
+
+The developers' version **V0.0.rc** (9 December 2026) deploys by *role*, with `micropython/tools/deploy_module.py`. It reaches the GitHub repository with the next release. **If your copy contains `micropython/tools/deploy_module.py`, use {ref}`flashing-v00rc` instead of Steps 2 and 3.** Step 1 is the same in both.
 ```
 
 ```{admonition} A module board is powered through its DB9 cable, not through USB
@@ -39,7 +46,7 @@ conda activate bb_mpy
 pip install mpremote
 ```
 
-`mpremote` is the free tool that copies files to a MicroPython board. (It is not included in `environment.yml`.)
+`mpremote` is the free tool that copies files to a MicroPython board. In the published release it is not included in `environment.yml`, hence the third line. From V0.0.rc the environment installs it, and the third line then changes nothing.
 
 ## Step 1 — Install MicroPython on the board
 
@@ -70,6 +77,8 @@ Each module type has its own program. Choose the row for the board in your hand:
 The two sensor-only boards (the infrared light curtains and the feeder IR barrier) do not appear in the deployment list: the firmware reads them through the module board they are cabled to.
 
 **Check the main board revision.** The firmware's main module runs on `BB_RPI_shield_V1`, which carries its own RP2040 chip, two USB-C connectors and a microSD slot. An earlier shield (`BB_RPi_shield_V1.1`) has a socket for a separate plug-in board instead of an on-board RP2040 and cannot run this firmware. If you received one, ask your board supplier for a V1.
+
+**Use the right USB-C connector on the main board.** One of its two connectors belongs to the RP2040 and is the one for flashing; the other is the serial link to the PC application and shows neither the RPI-RP2 drive nor the MicroPython console. If the drive does not appear, move the cable to the other connector.
 
 First check what the command would do (nothing is copied):
 
@@ -123,6 +132,72 @@ Press the board's **RESET** button afterwards to start the program again. Use th
 
 Once all boards are flashed and the box is connected, the final check is the `SCAN` command from the main module: every module you flashed should answer ({doc}`../build/first-power-up`).
 
+(flashing-v00rc)=
+## From V0.0.rc: deployment by role
+
+```{admonition} Where this section comes from
+:class: note
+It is written from the V0.0.rc sources (`micropython/README.md`, `micropython/doc/boards.md` and `micropython/tools/deploy_module.py` at tag `V0.0.rc`), not from a test on a box by the manual's maintainers. The developers validated V0.0.rc on their own rig on Linux ({doc}`../project/status`).
+```
+
+From V0.0.rc every board carries the same start-up file and remembers its **role** in a small file on the board, `board_id.json`. You no longer edit a source file to choose the left or the right screen, and `--as-main` no longer exists.
+
+| Board | Role |
+| --- | --- |
+| Main module (`BB_RPI_shield_V1`) | `MAIN` |
+| Feeder (`BB_feeder_main_V1`) | `FEEDER` |
+| Nosepoke (`BB_nosepoke_V1`) | `NOSEPOKE` |
+| Left screen (`BB_screen_main_V1`) | `SCREEN_LEFT` |
+| Right screen (`BB_screen_main_V1`) | `SCREEN_RIGHT` |
+| Tunnel (`BB_tunnel_V1`) | `IR_BARRIER` |
+| Lighting (`BB_lighting_V1`) | `LIGHTING` |
+
+**One board.** In the firmware folder (`micropython/`), with the `bb_mpy` environment active and one board plugged in:
+
+```bash
+python tools/deploy_module.py --list-roles                      # the roles the tool knows
+python tools/deploy_module.py --role FEEDER --dry-run           # show what would be copied
+python tools/deploy_module.py --role FEEDER --port auto --clean # deploy
+```
+
+Role names can be typed in lower case. `--clean` erases the board's old files first (it keeps `boot.py`); the developers recommend keeping it, because leftover files can cause strange behaviour.
+
+**All boards, one after the other.**
+
+```bash
+python tools/deploy_module.py --role ALL --clean
+```
+
+The tool goes through the roles in this order: `MAIN`, `FEEDER`, `NOSEPOKE`, `SCREEN_LEFT`, `SCREEN_RIGHT`, `IR_BARRIER`, `LIGHTING`. Before each one it asks you to connect that board; press Enter to deploy, `s` to skip a board your box does not have (the nosepoke, usually), `q` to stop. Plug in **one board at a time**, and close the PC application first: only one program can talk to a board.
+
+**A board keeps its role.**
+
+- A brand-new board has no role and takes the one you deploy, so label each board as you go.
+- If you deploy a different role to a board that already has one, the tool refuses before changing anything. This protects you from swapping two boards by mistake.
+- To change a board's role on purpose, add `--force-id`: `python tools/deploy_module.py --role SCREEN_LEFT --port auto --force-id`.
+- To read a board's role without changing it: `python tools/deploy_module.py --show-id --port auto`.
+
+**The main module's mode** is still chosen by editing `CLI_MODE` in `micropython/modules/main_module/main_module.py` before deploying the `MAIN` role (see Step 2 above and {doc}`../software/firmware/deploy`).
+
+**Check what a board runs.** With one board plugged in, type `mpremote`, then press `Ctrl+C`, then `Ctrl+D`. The board restarts and prints lines like:
+
+```text
+[boot] role=FEEDER entry=feeder instance=0 schema=1
+[boot] build=1a2b3c4d git=v0.0.rc deployed=2026-12-01T15:40:00Z mpy=1.28.0
+```
+
+- `role` must match the board in your hand.
+- `git` is the version of the code. All boards of a box should show the same one. An ending in `-dirty` means the code was copied from a modified folder: acceptable for a test, not for an experiment.
+- `build` is a fingerprint of the files on the board: two boards with the same role and the same `git` show the same `build`.
+- `mpy` is the MicroPython version.
+
+Leave with `Ctrl+]` or `Ctrl+X`. Write these lines in your lab notebook: they are the record of what the box ran.
+
+```{admonition} MicroPython file: ask before flashing
+:class: warning
+The V0.0.rc documents say that the boards of the developers' own rig do not all run the same MicroPython file: at least one runs a custom build that is not in the repository, and one board ran out of memory at start-up with the file that is in the repository until the screen program was changed to use less. They ask builders to check with them which file to use. Until one file is chosen and published, compare the `mpy=` value of your boards and report a `MemoryError` at start-up.
+```
+
 ## Recommended order for a complete box
 
 1. Flash all boards (this page), labelling the left and right screen boards.
@@ -145,5 +220,9 @@ To update a module, repeat Step 2 only (no need to reinstall MicroPython). Note 
 | Script says dependency files are missing | The submodules were not fetched: run `git submodule update --init` in the Software repository (see the note at the top). |
 | Script fails half-way | Reset the board and run the command again. |
 | A board that was running stops answering after a deploy or `mpremote` command | Press its RESET button, then run the command again. |
-| `--port auto` picks the wrong board | Give the port yourself, for example `--port COM9`. || Board does nothing after deployment | Deploy with `--as-main`. Open `mpremote` and read the error message. |
-| `deploy_module.py: Unknown module` | Check the name in the table above (for example `screenmodule`, with no space or dash). |
+| `--port auto` picks the wrong board | Give the port yourself, for example `--port COM9`. |
+| Board does nothing after deployment | Published release: deploy with `--as-main`. Then open `mpremote` and read the error message. |
+| `deploy_module.py: Unknown module` | Published release: check the name in the table above (for example `screenmodule`, with no space or dash). |
+| The script does not know `--as-main`, or asks for `--role` | Your copy is V0.0.rc or later: see {ref}`flashing-v00rc`. |
+| V0.0.rc: the tool refuses the role | The board already holds another role. Plug in the right board, or see {ref}`flashing-v00rc` to change a board's role. |
+| V0.0.rc: `[boot] ERROR: …` on the console | The board has no valid `board_id.json`. Deploy again with `--role`. |

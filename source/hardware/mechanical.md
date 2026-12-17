@@ -7,6 +7,11 @@ The `mechanical/` folder of the [Hardware repository](https://github.com/Open-Be
 | **V3** | **Current.** The design the assembly tutorials build. | Neutral formats (`.STEP`) plus native CAD archives (`.zip`) | Building a new box |
 | **V2** | Previous generation, kept for reference | SolidWorks (`.SLDPRT`, `.SLDASM`) with renders | Understanding the history; adapting older designs |
 
+```{admonition} The V3 mechanical files are not final
+:class: warning
+On 17 December 2026 the designers stated that a last pass on the mechanical parts is under way and that they will say when it is finished. Parts printed or cut from the current files may differ from the final design. The electronics files, by contrast, were declared final on 4 December 2026 ({ref}`pcbs-status`).
+```
+
 ## V3
 
 ```text

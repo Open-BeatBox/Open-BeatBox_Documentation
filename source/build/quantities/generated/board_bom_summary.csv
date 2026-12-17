@@ -1,0 +1,9 @@
+board,bom_rows,rows_with_lcsc_number,rows_with_other_text_in_lcsc_column,rows_with_empty_lcsc_column,components_per_board,rows_where_quantity_differs_from_designator_count
+BB_RPI_shield_V1,51,26,2,23,122,0
+BB_feeder_main_V1,41,0,22,19,93,0
+BB_feeder_IRBarrier_V1,5,0,2,3,5,0
+BB_lighting_V1,33,17,1,15,89,0
+BB_screen_main_V1,28,0,17,11,66,0
+BB_IR_light_curtain_V2_38k,13,7,0,6,27,0
+BB_tunnel_V1,31,17,0,14,73,0
+BB_nosepoke_V1,30,0,15,15,68,0

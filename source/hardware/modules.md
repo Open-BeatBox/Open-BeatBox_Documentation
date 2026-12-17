@@ -14,14 +14,18 @@ The *CAN module ID* is the address the module answers to on the bus. It is the s
 | | |
 | --- | --- |
 | **Role** | The switchboard between your PC and the other modules. It does not run the experiment. |
-| **Board** | `BB_RPI_shield_V1` (×1) |
+| **Board** | `BB_RPI_shield_V1` (×1), revised on 4 December 2026 ({ref}`pcbs-status`) |
 | **CAN module ID** | `0x1` (`MAIN`) |
-| **What is on it** | RP2040 microcontroller, CAN controller, connection to the computer, distribution of **5 V and 12 V** to the other boards, **real-time clock** (RTC), **microSD** slot |
+| **What is on it** | RP2040 microcontroller, CAN controller, connection to the computer, distribution of **5 V and 12 V** to the other boards, **real-time clock** (RTC, DS3231), **microSD** slot, two USB-C connectors |
 | **Mechanical files** | `mechanical/V3/main/` (`RPI_shield_base_V3.STL`, `RPI_shield_top_V3.STL`) |
 | **Firmware** | `micropython/modules/main_module/main_module.py` |
-| **Link to the PC** | UART0 (pins GP0 = TX, GP1 = RX) at **921600 baud**, typically through a USB-serial adapter |
+| **Link to the PC** | UART0 (pins GP0 = TX, GP1 = RX) at **921600 baud**, through a USB-serial chip |
 
 The board is designed as a shield (add-on board) for a single-board computer connector. In the current firmware, the main module is not a Raspberry Pi: it is an RP2040 board that forwards messages. See the open points in {doc}`../project/status`.
+
+**The two USB-C connectors.** Read from the board's netlist: one connector (J401) goes to the RP2040 itself and is the one used to flash the board and to read its console; the other (J403) goes to an FTDI USB-serial chip (U405) wired to UART0, and is the link used by the PC application. The V0.0.rc developer documents describe this link the same way ("the FT230X soldered on the MAIN board"); the board's `bom.csv` names the chip `FT234XD`. Your computer shows an FTDI serial port either way.
+
+**Revision of 4 December 2026.** The real-time clock's I²C clock line moved from GPIO9 to GPIO11 and the user button from GPIO11 to GPIO9. The firmware does not use the clock or the memory card yet, and its pin table for this board does not match the final netlist on four lines ({doc}`../project/status`, H8).
 
 (module-feeder)=
 ## Feeder
@@ -40,7 +44,7 @@ The board is designed as a shield (add-on board) for a single-board computer con
 **Two ways to deliver a reward.**
 
 1. *Direct control (used by the PC application today).* The PC switches the motor on, watches the pellet sensor, and switches the motor off. The PC owns the timing and the retries. As a safety, the feeder stops the motor by itself after 15 s.
-2. *Autonomous (used by the `FEED` test command).* One request is enough. The feeder turns its disc by a small fraction of a turn, waits up to 0.5 s for its infrared sensor to see the pellet, and tries again, up to 20 times (one full turn). It reports how many attempts it needed. If all 20 fail, it reports an error and stays in an error state until the next successful reward. A rising number of attempts means the feeder is running low or beginning to jam — a useful health indicator.
+2. *Autonomous (used by the `FEED` test command).* One request is enough. The feeder turns its disc by a small fraction of a turn (1/25 in the code), waits up to 0.5 s for its infrared sensor to see the pellet, and tries again, up to 20 times. It reports how many attempts it needed. If all 20 fail, it reports an error and stays in an error state until the next successful reward. A rising number of attempts means the feeder is running low or beginning to jam — a useful health indicator.
 
 In both cases the sensor reports *pellet present* when a pellet arrives and *pellet taken* when it is removed.
 
@@ -54,7 +58,7 @@ In both cases the sensor reports *pellet present* when a pellet arrives and *pel
 | **CAN module ID** | `0x3` (`NOSEPOKE`) |
 | **Firmware** | `micropython/modules/nosepoke.py` |
 
-The nosepoke board and firmware are published, but the standard V3 assembly tutorials do not include a nosepoke module; the current training stages detect pellet collection at the feeder. Use the nosepoke module to build your own tasks.
+The nosepoke board and firmware are published, but the standard V3 assembly tutorials do not include a nosepoke module; the current training stages detect pellet collection at the feeder. Use the nosepoke module to build your own tasks. The developers' roadmap for V0.0.rc states that the nosepoke module is not on their test rig and is **untested**, and that the main module ignores it by default (a switch in `bb_v2_map.py`).
 
 (module-screen)=
 ## Screens (left and right)
@@ -68,7 +72,7 @@ The nosepoke board and firmware are published, but the standard V3 assembly tuto
 | **Also needed** | **2.8″ TFT colour screen with touch breakout** (ILI9341, Adafruit 1770) ×2, driven over an 8-bit parallel bus; the board also controls the backlight |
 | **CAN module IDs** | `0x4` (`SCREEN_LEFT`), `0x5` (`SCREEN_RIGHT`) |
 | **Mechanical files** | `mechanical/V3/screen/` (base, cover) and screen walls in `mechanical/V3/enclosure/` |
-| **Firmware** | `micropython/modules/screenmodule.py` (one program for both; the side is set by one line in the file, see {doc}`flashing-cards`) |
+| **Firmware** | `micropython/modules/screenmodule.py` (one program for both; the side is set by one line in the file in the published release, and by the board's *role* from V0.0.rc, see {doc}`flashing-cards`) |
 
 The **infrared light curtain** boards emit 38 kHz pulsed infrared beams, which makes them insensitive to ambient light, and give a single combined "beam interrupted" output used to detect a response. The firmware reports a response as a *touch event*. The screen shows a pattern chosen by a number (white, black, horizontal lines, vertical lines, grid, diagonals — see {doc}`../software/configuration`).
 
@@ -85,7 +89,7 @@ The **infrared light curtain** boards emit 38 kHz pulsed infrared beams, which m
 | **Mechanical files** | `mechanical/V3/tunnel/` (tunnel base, lateral cap) |
 | **Firmware** | `micropython/modules/ir_barrier.py` |
 
-The controller reads each beam, applies a debounce of 10 ms to ignore flicker, and reports beam-break events. It carries a **Qwiic** connector (a standard I²C connector used by Adafruit and SparkFun add-ons), and its unused microcontroller pins are accessible for future expansion.
+The controller reads each beam, applies a debounce of 10 ms to ignore flicker, and reports beam-break events. In the published release a beam interrupted for less than 10 ms could stay reported as "broken"; V0.0.rc corrects this (the "clear" follows 10–20 ms later). The V0.0.rc firmware reads **one** beam line, although the application has two tunnel inputs; the developers list this as a point to confirm. It carries a **Qwiic** connector (a standard I²C connector used by Adafruit and SparkFun add-ons), and its unused microcontroller pins are accessible for future expansion.
 
 (module-lighting)=
 ## Lighting

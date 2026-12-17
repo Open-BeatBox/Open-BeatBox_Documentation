@@ -1,0 +1,48 @@
+{
+  "source_repository": "ICM GitLab burguiere_beatbox_website (electronics; the same bom.csv blobs are in Open-BeatBox_Hardware under electronics/<board>/production/)",
+  "source_commit": "3732b3de06b0492acb5cdbed768535dbfaff7d20",
+  "source_commit_date": "2026-12-04",
+  "note": "Unmodified copies of each board's production/bom.csv. git_blob is the Git blob id of the original file (SHA-1 of the LF-terminated content); tools/quantity_planner.py --check verifies the copies against it.",
+  "boards": {
+    "BB_feeder_IRBarrier_V1": {
+      "file": "BB_feeder_IRBarrier_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_feeder_IRBarrier_V1/production/bom.csv",
+      "git_blob": "e611676ad01ee1cc0205a4f543a6739cf2a4b545"
+    },
+    "BB_feeder_main_V1": {
+      "file": "BB_feeder_main_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_feeder_main_V1/production/bom.csv",
+      "git_blob": "7191bb83090e8fcc20766ed922226da6626eda43"
+    },
+    "BB_IR_light_curtain_V2_38k": {
+      "file": "BB_IR_light_curtain_V2_38k.bom.csv",
+      "source_path": "03_ECAD_files/BB_IR_light_curtain_V2_38k/production/bom.csv",
+      "git_blob": "2e4123f069147f68150eec69dd4f6013ade6d3a7"
+    },
+    "BB_lighting_V1": {
+      "file": "BB_lighting_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_lighting_V1/production/bom.csv",
+      "git_blob": "2e0ddf2a21148f2ecfbbcf2374b60cefe0d860f5"
+    },
+    "BB_nosepoke_V1": {
+      "file": "BB_nosepoke_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_nosepoke_V1/production/bom.csv",
+      "git_blob": "ed962659f3d9d2ccbaa72e6172f4ca02663934cd"
+    },
+    "BB_RPI_shield_V1": {
+      "file": "BB_RPI_shield_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_RPI_shield_V1/production/bom.csv",
+      "git_blob": "19c9570e184f1eaecdb847d28342b4704f0d2ba6"
+    },
+    "BB_screen_main_V1": {
+      "file": "BB_screen_main_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_screen_main_V1/production/bom.csv",
+      "git_blob": "7c9db1988a3576f0bf7d9eb9798b38b0eb4f8613"
+    },
+    "BB_tunnel_V1": {
+      "file": "BB_tunnel_V1.bom.csv",
+      "source_path": "03_ECAD_files/BB_tunnel_V1/production/bom.csv",
+      "git_blob": "46ac2a2f377db1edbc50503c0a51f8f8cb416eb9"
+    }
+  }
+}

@@ -15,7 +15,7 @@ This page describes the logic **as implemented in the current development versio
 | **S2** | Entering the tunnel, then **touching a screen**, brings a pellet | the pellet is collected after a correct touch | the success rate over the last *n_trials* responses reaches the **learning threshold** |
 | **S3** | **Choosing the correct screen** (the one showing the rewarded pattern) | the pellet is collected after a correct touch | the success rate reaches the threshold **on both the left and the right side** |
 | **S3.1** | As S3 but **without** the corrective loop | as S3 | as S3 |
-| **S4** | As S3, plus a **third "discovery" pattern** rewarded only some of the time | as S3 | as S3 (with a stricter example threshold) |
+| **S4** | As S3, plus a **third "discovery" pattern** rewarded only some of the time | as S3 | never by itself: S4 runs until you stop it (see below) |
 
 ## S1 — "food comes from the feeder"
 
@@ -72,7 +72,12 @@ S4 inherits S3 and adds a **discovery pattern**: a third pattern (in the example
 - with probability **`reward_prob`** (0.5 in the example) the animal receives **`nb_rewards`** pellets (3 in the example);
 - otherwise it receives nothing.
 
-The panel counts discovery responses and rewards, and the discovery-versus-correct and discovery-versus-incorrect ratios are tracked. The stage ends with the same rule as S3 (both sides at the threshold), and the example threshold is stricter (0.95).
+The panel counts discovery responses and rewards, and the discovery-versus-correct and discovery-versus-incorrect ratios are tracked.
+
+```{admonition} S4 has no completion rule yet
+:class: warning
+In the code of both the published release and V0.0.rc, the function that decides whether S4 is finished never answers "complete" (it carries the comment *TODO: add condition for S4 and experiment end*), and the developers' roadmap lists it as a known problem. **S4 runs until you press *Stop Experiment*.** The `learning_threshold` of the `[S4]` section (0.95 in the example configuration) is read but does not end the stage.
+```
 
 ## Patterns shown on screens
 
@@ -80,10 +85,12 @@ The patterns available in configuration are white (`w`), black (`b`), vertical l
 
 ## Moving between stages
 
-If you choose **All** at start-up, the application starts S1 and moves to the next stage whenever one completes. After S4 it shows *Experiment complete*. Otherwise each stage runs on its own and stops when complete.
+If you choose **All** at start-up, the application starts S1 and moves to the next stage whenever one completes, up to S4, which you stop yourself. Otherwise each stage runs on its own and stops when complete. The order is fixed (S1 → S2 → S3 → S3.1 → S4); the developers plan to let each experiment define its own chain of stages.
 
 ## Good to know
 
 - **What counts as "nose_poke" in the application is the food-well sensor at the feeder.** The pin table inherited from the previous generation calls it that; the dedicated nosepoke module is not used by these stages.
+- **Do not change `n_trials` in the window while S2, S3, S3.1 or S4 is running.** The developers report that the change moves the completion rule but not the size of the response history, so that raising it in S3 or later makes the stage impossible to complete.
+- **Screen patterns in the published release.** In release `biorxiv-v1` the screens number the patterns differently from the application, so some requested patterns are drawn as others. V0.0.rc corrects this. See {doc}`../project/status` (F4) before relying on a pattern.
 - The **configuration** controls almost everything above: {doc}`configuration`.
 - Every trial and every sensor change is recorded: {doc}`data-output`.
