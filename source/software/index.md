@@ -17,7 +17,7 @@ The software is an **ongoing development version**. Interfaces, CAN payloads and
 ```{admonition} Two versions are described in this manual
 :class: important
 - The **published release** on GitHub, `biorxiv-v1`. The commands in this manual work on it.
-- The developers' version **V0.0.rc** (tag `V0.0.rc` on the ICM GitLab, 9 December 2026, described by them as "ready for extensive testing"). It reaches the GitHub repository with the next release. Where it differs, the page says so in a note marked **From V0.0.rc**; the list is in {ref}`software-v00rc`.
+- The developers' version **V0.0.rc** (tag `V0.0.rc` on the ICM GitLab, 9 December 2026, described by them as "ready for extensive testing"). It is on the `main` branch of the GitHub repository since 17 December 2026 and is not part of a tagged release yet; a fresh clone of `main` therefore gives V0.0.rc, while release `biorxiv-v1` is the earlier version. Where it differs, the page says so in a note marked **From V0.0.rc**; the list is in {ref}`software-v00rc`.
 
 The V0.0.rc notes are written from the tagged source files. They were not obtained by the manual's maintainers running V0.0.rc on a box.
 ```

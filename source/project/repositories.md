@@ -41,7 +41,7 @@ The design and the code are developed by the designers and developers at the ICM
 Things that live in one place only:
 
 - The **Master BOM** and the **assembly tutorials** are in this Documentation repository. The `05_BOM` folders of the developers' repositories are empty templates.
-- The **developer documents of V0.0.rc** (boards guide, host link, bench guide, roadmap, rig validation) are Markdown files in the developers' software repository. They reach GitHub with the next Software release; until then this manual summarises them ({ref}`software-v00rc`).
+- The **developer documents of V0.0.rc** (boards guide, host link, bench guide, roadmap, rig validation) are Markdown files in the developers' software repository. They are on the `main` branch of the GitHub Software repository since 17 December 2026 (`micropython/doc/`, `pc_app/doc/`, `ROADMAP.md`, `tests_and_measurements/`); this manual summarises them ({ref}`software-v00rc`).
 - The **`beatbox-protocol`** library is a separate public repository on GitLab; from V0.0.rc the CAN and LED drivers are the project's forks on GitHub ({doc}`../software/firmware/deploy`).
 
 ## Which version does this manual describe?
@@ -55,7 +55,7 @@ This manual was last aligned with the following states of the repositories:
 | Open-BeatBox_Documentation (this manual, assembly tutorials and Master BOM) | release `biorxiv-v1` | 2026-11-03 |
 | Open-BeatBox_Firmware | `main` (pointer to the Software repository; no code, no release) | 2026-11-03 |
 
-Since 17 December 2026 the manual also describes two states of the developers' repositories that are **not yet released on GitHub**. They are marked as such wherever they appear:
+Since 17 December 2026 the manual also describes two states of the developers' repositories that are on the `main` branches on GitHub but **not yet in a tagged release**. They are marked as such wherever they appear:
 
 | Developers' reference | What it is | Date | Where the manual uses it |
 | --- | --- | --- | --- |

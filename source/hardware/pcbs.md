@@ -12,7 +12,7 @@ All boards are built around the **RP2040** microcontroller and talk over the **C
 - The designers (the ICM fab lab) state that the **electronics files are final** at commit `3732b3d` of their GitLab repository (4 December 2026).
 - That commit changes **one board only**, the main-module board `BB_RPI_shield_V1` (see below). The other seven designs, and every `bom.csv` and `positions.csv`, are identical to the files already in the Hardware repository.
 - **No board has been manufactured from the final files yet.** The fab lab is only now able to place the order and a quote is to follow, so the final boards are untested. Treat a board order as a first production run.
-- The Hardware repository on GitHub receives the revised shield files with its next update; until then its `BB_RPI_shield_V1` folder holds the previous revision. Check which one you have before ordering (next section).
+- The `main` branch of the Hardware repository on GitHub holds the revised shield files since 17 December 2026; release `biorxiv-v1` and copies made before that date hold the previous revision. Check which one you have before ordering (next section).
 ```
 
 ### The main-module board revision of 4 December 2026

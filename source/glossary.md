@@ -134,7 +134,7 @@ Build identifier
   From V0.0.rc, a short code computed from the exact files copied to a board. Two boards with the same role and the same code run the same program. The board prints it when it starts.
 
 V0.0.rc
-  The developers' version of the software and firmware of 9 December 2026 ("release candidate"), described by them as ready for extensive testing. It reaches the GitHub repository with the next release. See {ref}`software-v00rc`.
+  The developers' version of the software and firmware of 9 December 2026 ("release candidate"), described by them as ready for extensive testing. It is on the `main` branch of the GitHub repository since 17 December 2026 and is not part of a tagged release yet; a fresh clone of `main` therefore gives V0.0.rc, while release `biorxiv-v1` is the earlier version. See {ref}`software-v00rc`.
 
 Experiment folder / session folder
   From V0.0.rc, the *experiment folder* is the folder you select in the application: it holds the experiment's settings file. Each start creates a *session folder* inside it, with the result files of that session.

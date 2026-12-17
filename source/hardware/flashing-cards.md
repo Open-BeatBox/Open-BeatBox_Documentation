@@ -18,7 +18,7 @@ The deployment script copies several libraries from `micropython/libs/`. The CAN
 :class: important
 The commands in Steps 2 and 3 are those of the published release of the Software repository (`biorxiv-v1`), where the deployment script is `micropython/deploy_module.py`.
 
-The developers' version **V0.0.rc** (9 December 2026) deploys by *role*, with `micropython/tools/deploy_module.py`. It reaches the GitHub repository with the next release. **If your copy contains `micropython/tools/deploy_module.py`, use {ref}`flashing-v00rc` instead of Steps 2 and 3.** Step 1 is the same in both.
+The developers' version **V0.0.rc** (9 December 2026) deploys by *role*, with `micropython/tools/deploy_module.py`. It is on the `main` branch of the GitHub repository since 17 December 2026 and is not part of a tagged release yet; a fresh clone of `main` therefore gives V0.0.rc, while release `biorxiv-v1` is the earlier version. **If your copy contains `micropython/tools/deploy_module.py`, use {ref}`flashing-v00rc` instead of Steps 2 and 3.** Step 1 is the same in both.
 ```
 
 ```{admonition} A module board is powered through its DB9 cable, not through USB
