@@ -1,0 +1,4 @@
+- **14** boards per box, of 8 designs.
+- **106** distinct electronic components across the 8 board BOMs: 38 identified by an LCSC part number and 68 by value and footprint only.
+- **744** component placements per box.
+- Master BOM: 52 rows multiplied, 3 rows listed without multiplying, 29 empty rows ignored.

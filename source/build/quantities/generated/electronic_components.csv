@@ -1,0 +1,107 @@
+grouped_by,lcsc_part_number,value,footprint,text_in_lcsc_column,boards,qty_1_box,qty_4_boxes,qty_8_boxes,qty_12_boxes,note
+lcsc,C2040,RP2040,QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_tunnel_V1 x1,3,12,24,36,
+lcsc,C70381,S8411R-45R,Harwin-S8411-45R,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C78439,UDD32C03L01,D_SOD-323,,BB_RPI_shield_V1 x5,5,20,40,60,
+lcsc,C88419,MIC5504-3.3YM5,SOT-23-5,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_IR_light_curtain_V2_38k x1; BB_tunnel_V1 x1,9,36,72,108,
+lcsc,C91145,TF-01A,microSD_TF-01A,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C97521,W25Q128JVS,SOIC-8_W25Q128JV,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_tunnel_V1 x1,3,12,24,36,
+lcsc,C128609,MMBZ27VCLT1G,SOT-23,,BB_RPI_shield_V1 x2; BB_lighting_V1 x2; BB_tunnel_V1 x2,6,24,48,72,
+lcsc,C141882,Conn-DB9_D09S33E4PA00LF,Conn_DB9_D09S33E4PA00LF,,BB_RPI_shield_V1 x1; BB_tunnel_V1 x1,2,8,16,24,
+lcsc,C160404,SH_SM04B-SRSS-TB,Conn_JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,,BB_tunnel_V1 x1,1,4,8,12,
+lcsc,C161598,53048-0610,Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal,,BB_tunnel_V1 x2,2,8,16,24,
+lcsc,C168855,74LVC1T45,SOT-363_SC-70-6,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C184944,MCP25625-E/SS,SSOP-28_5.3x10.2mm_P0.65mm,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_tunnel_V1 x1,3,12,24,36,
+lcsc,C343989,TVS_ESD5Z5.0T1G,D_SOD-523,,BB_RPI_shield_V1 x5; BB_lighting_V1 x2; BB_tunnel_V1 x2,9,36,72,108,
+lcsc,C393939,Conn_USB-C_USB4105-GF-A,Conn_USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,,BB_RPI_shield_V1 x2; BB_lighting_V1 x1; BB_tunnel_V1 x1,4,16,32,48,
+lcsc,C426704,"74LVC1G06GW,125",SOT-353_SC-70-5,,BB_IR_light_curtain_V2_38k x4,24,96,192,288,
+lcsc,C440450,LED_TJ-S2835UG5W8TLC2R-A5,LED_PLCC_2835_TOGIALED,,BB_lighting_V1 x4,4,16,32,48,
+lcsc,C475394,LED_67-21S/KK7C-H507034Z15/DT(GC),LED_PLCC_2835_Everlight,,BB_lighting_V1 x3,3,12,24,36,
+lcsc,C505275,Conn_Picoblade_Molex_53048-0310,Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal,,BB_IR_light_curtain_V2_38k x1,6,24,48,72,
+lcsc,C722469,DS3231S,SOIC-16W_7.5x10.3mm_P1.27mm,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C962573,VSMY3940X01-GS08,LED_Vishay_PLCC-2,,BB_lighting_V1 x7,7,28,56,84,
+lcsc,C1870467,CSTNE16M0VH3L000R0,Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_tunnel_V1 x1,3,12,24,36,
+lcsc,C2070789,ST1S41PHR,TI_SO-PowerPAD-8,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C2653003,CD74HC4024PWR,TSSOP-14_4.4x5mm_P0.65mm,,BB_IR_light_curtain_V2_38k x1,6,24,48,72,
+lcsc,C2678554,PCA9955B,NXP_HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP2.2x3.4mm,,BB_lighting_V1 x1,1,4,8,12,
+lcsc,C2837587,Conn_BNC_KH-BNC50-3511,KH-BNC50-3511,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C2869734,LM66100DCK,SOT-363_SC-70-6,,BB_RPI_shield_V1 x2,2,8,16,24,
+lcsc,C3742816,TSSP6038,Vishay-panhead,,BB_IR_light_curtain_V2_38k x4,24,96,192,288,
+lcsc,C5252984,LED_150060GS75000,0603,,BB_RPI_shield_V1 x2; BB_lighting_V1 x1; BB_tunnel_V1 x1,4,16,32,48,
+lcsc,C5342047,Ind_XAL5030-332MEC,L_coilcraft_XAL50XX,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C5441017,Barrel_Jack_Switch,Conn_BarrelJack_Wurth_694106301002,,BB_RPI_shield_V1 x1,1,4,8,12,
+lcsc,C6784997,LED_150060YS75000,0603,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_tunnel_V1 x1,3,12,24,36,
+lcsc,C7470733,DY-IRS3216176-3T-09,1206,,BB_IR_light_curtain_V2_38k x4,24,96,192,288,
+lcsc,C18078070,SW_TL3305AF160QG,SW_Push_TL3305,,BB_RPI_shield_V1 x3; BB_lighting_V1 x3; BB_tunnel_V1 x3,9,36,72,108,
+lcsc,C19077344,Conn-DB9_D09P33E4PA00LF,Conn_DB9_D09P33E4PA00LF,,BB_RPI_shield_V1 x1; BB_tunnel_V1 x1,2,8,16,24,
+lcsc,C20345394,TVS_ESD321DYAR,D_SOD-523,,BB_RPI_shield_V1 x4,4,16,32,48,
+lcsc,C20625731,Crystal_ABM8-272-T3,Crystal_SMD_Abracon_ABM8,,BB_RPI_shield_V1 x1; BB_lighting_V1 x1; BB_tunnel_V1 x1,3,12,24,36,
+lcsc,C22440024,TVS_ESD5Z3.3T5G,D_SOD-523,,BB_RPI_shield_V1 x2; BB_lighting_V1 x1; BB_tunnel_V1 x1,4,16,32,48,
+lcsc,C41361375,SX3M4.9152A10F20TNN,Crystal_SMD_3225-4Pin_3.2x2.5mm,,BB_IR_light_curtain_V2_38k x1,6,24,48,72,
+value+footprint,,0R,0603,,BB_lighting_V1 x3; BB_tunnel_V1 x1,4,16,32,48,
+value+footprint,,1.05k,0603,,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,1.6k,0603,,BB_lighting_V1 x2,2,8,16,24,
+value+footprint,,100k,0603,,BB_RPI_shield_V1 x2; BB_feeder_main_V1 x6; BB_lighting_V1 x6; BB_screen_main_V1 x4; BB_tunnel_V1 x6; BB_nosepoke_V1 x6,34,136,272,408,
+value+footprint,,100kR,0603,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,100nF,0603,,BB_RPI_shield_V1 x20; BB_feeder_main_V1 x22; BB_feeder_IRBarrier_V1 x1; BB_lighting_V1 x16; BB_screen_main_V1 x16; BB_IR_light_curtain_V2_38k x2; BB_tunnel_V1 x16; BB_nosepoke_V1 x17,136,544,1088,1632,
+value+footprint,,10k,0603,,BB_RPI_shield_V1 x7; BB_feeder_main_V1 x9; BB_lighting_V1 x9; BB_screen_main_V1 x7; BB_IR_light_curtain_V2_38k x1; BB_tunnel_V1 x8; BB_nosepoke_V1 x6,59,236,472,708,
+value+footprint,,10kR,0603,,BB_RPI_shield_V1 x5,5,20,40,60,
+value+footprint,,10uF 25V,1210,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,10µF,0603,,BB_RPI_shield_V1 x1; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,11,44,88,132,
+value+footprint,,10µF 25V,0603,,BB_lighting_V1 x1,1,4,8,12,
+value+footprint,,115k,0603,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,150k,0603,,BB_nosepoke_V1 x1,1,4,8,12,
+value+footprint,,15pF,0603,,BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,14,56,112,168,
+value+footprint,,1k,0603,,BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x3; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,15,60,120,180,
+value+footprint,,1uF,0603,,BB_RPI_shield_V1 x4; BB_feeder_main_V1 x4,8,32,64,96,
+value+footprint,,1uF 25V,0603,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,1µF,0603,,BB_RPI_shield_V1 x2; BB_feeder_main_V1 x2; BB_lighting_V1 x3; BB_screen_main_V1 x2; BB_IR_light_curtain_V2_38k x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,27,108,216,324,
+value+footprint,,2.2uF,0603,,BB_RPI_shield_V1 x2,2,8,16,24,
+value+footprint,,20k,0603,,BB_IR_light_curtain_V2_38k x2,12,48,96,144,
+value+footprint,,220nF,0603,,BB_feeder_main_V1 x2,2,8,16,24,
+value+footprint,,22k,0603,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,22uF,1210,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,27R,0603,,BB_RPI_shield_V1 x4; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,16,64,128,192,
+value+footprint,,300R,0603,,BB_feeder_IRBarrier_V1 x1; BB_nosepoke_V1 x1,2,8,16,24,
+value+footprint,,30k,0603,,BB_feeder_main_V1 x1; BB_feeder_IRBarrier_V1 x1; BB_nosepoke_V1 x1,3,12,24,36,
+value+footprint,,33k,0603,,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,4.7nF,0603,,BB_RPI_shield_V1 x2,2,8,16,24,
+value+footprint,,4.7µF 16V,1206,,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,470R,0603,,BB_RPI_shield_V1 x3; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,15,60,120,180,
+value+footprint,,47pF,0603,,BB_RPI_shield_V1 x4; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,16,64,128,192,
+value+footprint,,5.1k,0603,,BB_RPI_shield_V1 x4; BB_feeder_main_V1 x2; BB_lighting_V1 x2; BB_screen_main_V1 x2; BB_tunnel_V1 x2; BB_nosepoke_V1 x2,16,64,128,192,
+value+footprint,,515-1049F,Lightpipe_Dialight_515-1049F,515-1049F,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,56k,0603,,BB_tunnel_V1 x1,1,4,8,12,
+value+footprint,,5k,0603,,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,60.4R,0603,,BB_RPI_shield_V1 x4,4,16,32,48,
+value+footprint,,68mR,0603,,BB_feeder_main_V1 x2,2,8,16,24,
+value+footprint,,74LVC1T45,SOT-363_SC-70-6,74LVC1T45DW-7,BB_feeder_main_V1 x1,1,4,8,12,same value and footprint carry LCSC C168855 on other boards; not merged
+value+footprint,,91k,0603,,BB_lighting_V1 x1,1,4,8,12,
+value+footprint,,A4988,QFN-28-1EP_5x5mm_P0.5mm_EP3.1x3.1mm,A4988SETTR-T,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,Conn-DB9_D09P33E4PA00LF,Conn_DB9_D09P33E4PA00LF,D09P33E4PA00LF,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C19077344 on other boards; not merged
+value+footprint,,Conn-DB9_D09S33E4PA00LF,Conn_DB9_D09S33E4PA00LF,D09S33E4PA00LF,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C141882 on other boards; not merged
+value+footprint,,Conn_01x06,Conn_Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal,,BB_IR_light_curtain_V2_38k x1,6,24,48,72,
+value+footprint,,Conn_BNC_KH-BNC50-3511,KH-BNC50-3511,KH-BNC50-3511,BB_feeder_main_V1 x1,1,4,8,12,same value and footprint carry LCSC C2837587 on other boards; not merged
+value+footprint,,Conn_Picoblade_Molex_53047-0310,Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal,53048-0310,BB_feeder_IRBarrier_V1 x1,1,4,8,12,
+value+footprint,,Conn_Picoblade_Molex_53048-0310,Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal,53048-0310,BB_feeder_main_V1 x1; BB_screen_main_V1 x2,5,20,40,60,same value and footprint carry LCSC C505275 on other boards; not merged
+value+footprint,,Conn_Screw_Terminal_04_P3.5,"TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",20020327-C041B01LF,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,Conn_USB-C_USB4105-GF-A,Conn_USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,USB4105-GF-A,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C393939 on other boards; not merged
+value+footprint,,Crystal_ABM8-272-T3,Crystal_SMD_Abracon_ABM8,ABM8-272-T3,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C20625731 on other boards; not merged
+value+footprint,,CSTNE16M0VH3L000R0,Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm,CSTNE16M0VH3L000R0,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C1870467 on other boards; not merged
+value+footprint,,EEE-FN1V680UP,EEE-FN1V680UP,EEE-FN1V680UP,BB_feeder_main_V1 x1,1,4,8,12,
+value+footprint,,FT234XD,WDFN-12-1EP_3x3mm_P0.45mm_EP1.7x2.5mm,,BB_RPI_shield_V1 x1,1,4,8,12,
+value+footprint,,GP1A57HRJ00F,SHARP-GP1A57HRJ00F,GP1A57HRJ00F,BB_feeder_IRBarrier_V1 x1; BB_nosepoke_V1 x1,2,8,16,24,
+value+footprint,,LED_150060GS75000,0603,150060GS75000,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C5252984 on other boards; not merged
+value+footprint,,LED_150060YS75000,0603,150060YS75000,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C6784997 on other boards; not merged
+value+footprint,,LM66100DCK,SOT-363_SC-70-6,LM66100DCKR,BB_feeder_main_V1 x2,2,8,16,24,same value and footprint carry LCSC C2869734 on other boards; not merged
+value+footprint,,M20-7822046,Placeholder,M20-7822046,BB_screen_main_V1 x2,4,16,32,48,
+value+footprint,,MCP25625-E/SS,SSOP-28_5.3x10.2mm_P0.65mm,MCP25625-E/SS,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C184944 on other boards; not merged
+value+footprint,,MIC5504-3.3YM5,SOT-23-5,MIC5504-3.3YM5,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C88419 on other boards; not merged
+value+footprint,,MMBZ27VCLT1G,SOT-23,MMBZ27VCLT1G,BB_feeder_main_V1 x2; BB_screen_main_V1 x2; BB_nosepoke_V1 x2,8,32,64,96,same value and footprint carry LCSC C128609 on other boards; not merged
+value+footprint,,RP2040,QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,RP2040,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C2040 on other boards; not merged
+value+footprint,,SW_TL3305AF160QG,SW_Push_TL3305,TL3305AF160QG,BB_feeder_main_V1 x3; BB_screen_main_V1 x3; BB_nosepoke_V1 x3,12,48,96,144,same value and footprint carry LCSC C18078070 on other boards; not merged
+value+footprint,,TestPoint,TestPoint_Pad_D1.0mm,,BB_IR_light_curtain_V2_38k x3,18,72,144,216,
+value+footprint,,TestPoint,TestPoint_THTPad_D2.0mm_Drill1.0mm,,BB_tunnel_V1 x3,3,12,24,36,
+value+footprint,,TVS_ESD5Z12T1G,D_SOD-523,ESD5Z12T1G,BB_RPI_shield_V1 x2; BB_feeder_main_V1 x1; BB_lighting_V1 x1,4,16,32,48,
+value+footprint,,TVS_ESD5Z3.3T5G,D_SOD-523,ESD5Z3.3T5G,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C22440024 on other boards; not merged
+value+footprint,,TVS_ESD5Z5.0T1G,D_SOD-523,ESD5Z5.0T1G,BB_feeder_main_V1 x3; BB_screen_main_V1 x2; BB_nosepoke_V1 x2,9,36,72,108,same value and footprint carry LCSC C343989 on other boards; not merged
+value+footprint,,W25Q128JVS,SOIC-8_W25Q128JV,W25Q128JVS,BB_feeder_main_V1 x1; BB_screen_main_V1 x1; BB_nosepoke_V1 x1,4,16,32,48,same value and footprint carry LCSC C97521 on other boards; not merged

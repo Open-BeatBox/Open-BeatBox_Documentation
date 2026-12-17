@@ -1,0 +1,10 @@
+board,module,used_for,qty_1_box,qty_4_boxes,qty_8_boxes,qty_12_boxes
+BB_RPI_shield_V1,Main,main module board,1,4,8,12
+BB_feeder_main_V1,Feeder,feeder controller,1,4,8,12
+BB_feeder_IRBarrier_V1,Feeder,pellet sensor,1,4,8,12
+BB_lighting_V1,Lighting,light ring,1,4,8,12
+BB_screen_main_V1,Screens,one per screen,2,8,16,24
+BB_IR_light_curtain_V2_38k,Screens and tunnel,two per screen and two for the tunnel,6,24,48,72
+BB_tunnel_V1,Tunnel,photobeam gate controller,1,4,8,12
+BB_nosepoke_V1,Nosepoke,nosepoke module (not built by the standard V3 tutorials),1,4,8,12
+Total,,,14,56,112,168

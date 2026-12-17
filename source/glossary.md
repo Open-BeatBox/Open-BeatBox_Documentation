@@ -89,6 +89,18 @@ STEP / STL / DXF
 
 Git LFS
   Git Large File Storage. How big files (`.STEP`, `.zip`) are stored in the Hardware repository.
+
+Netlist
+  A file that lists which pins of which components are connected together on a board. Each board folder has one (`production/netlist.ipc`); it is the quickest way to check which pin of the microcontroller a signal uses.
+
+Pick-and-place file
+  The file (`positions.csv`) that tells the assembly machine where each component goes on the board and how it is turned.
+
+LCSC part number
+  The catalogue number of a component at the supplier LCSC (the letter C followed by digits, for example `C2040`). The assembly service JLCPCB uses these numbers to pick the parts.
+
+FTDI chip
+  A chip that turns USB into a serial link. The main-module board carries one for the link with the PC application.
 ```
 
 ## The firmware and software
@@ -114,6 +126,21 @@ REPL
 
 mpremote
   A free command-line tool that copies files to, and talks to, a MicroPython board.
+
+Role
+  From V0.0.rc, the function a board has in the box (`MAIN`, `FEEDER`, `SCREEN_LEFT`, …). It is stored on the board in the file `board_id.json` when the board is first deployed, and decides which program starts and which CAN address the board uses.
+
+Build identifier
+  From V0.0.rc, a short code computed from the exact files copied to a board. Two boards with the same role and the same code run the same program. The board prints it when it starts.
+
+V0.0.rc
+  The developers' version of the software and firmware of 9 December 2026 ("release candidate"), described by them as ready for extensive testing. It is on the `main` branch of the GitHub repository since 17 December 2026 and is not part of a tagged release yet; a fresh clone of `main` therefore gives V0.0.rc, while release `biorxiv-v1` is the earlier version. See {ref}`software-v00rc`.
+
+Experiment folder / session folder
+  From V0.0.rc, the *experiment folder* is the folder you select in the application: it holds the experiment's settings file. Each start creates a *session folder* inside it, with the result files of that session.
+
+Latency timer
+  A setting of the FTDI USB-serial driver: how long it may hold incoming data before passing it to the application (16 ms by default). It delays every event by up to that much.
 
 Host application / PC application
   The program on your computer that runs the experiment (`pc_app/`). Also called the *control application* or *GUI*.

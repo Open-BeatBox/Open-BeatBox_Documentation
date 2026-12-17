@@ -17,6 +17,7 @@ Before you begin, read the safety notes and check that the bill of materials mat
 
 assembly
 bom
+quantities
 safety
 fabrication
 video-tutorials
@@ -43,7 +44,7 @@ Complete every item in this preparation checklist before starting Step 1:
 - Read the {doc}`safety notes <safety>` before handling tools, inserts, soldering equipment, or plexiglass.
 - Download the Master BOM in {download}`XLSX <assembly-tutorials/BOM.xlsx>` or {download}`CSV <assembly-tutorials/BOM.csv>` format. Use the {doc}`BOM validation checklist <bom>` and {doc}`revision and identifier conventions <assembly-tutorials/conventions>` to resolve every incomplete field for the hardware revision being built.
 - Prepare the 3D-printed and laser-cut parts using the {doc}`fabrication guide <fabrication>` and the [Open-BEATBox CAD and hardware files](https://github.com/Open-BeatBox/Open-BeatBox_Hardware) ({doc}`mechanical files explained <../hardware/mechanical>`).
-- Order the circuit boards using the manufacturing files in the Hardware repository ({doc}`how to order them <../hardware/ordering-pcbs>`, {doc}`what each board is <../hardware/pcbs>`).
+- Order the circuit boards using the manufacturing files in the Hardware repository ({doc}`how to order them <../hardware/ordering-pcbs>`, {doc}`what each board is <../hardware/pcbs>`). For several boxes, use the {doc}`quantity planner <quantities>`.
 - {doc}`Flash all required boards <../hardware/flashing-cards>` before installing them in their modules.
 
 ### Step 1 — Build the frame and enclosure

@@ -1,6 +1,6 @@
 # Architecture
 
-This page explains how the PC application, the main module and the other modules fit together. It is adapted from `ARCHITECTURE.md` in the Software repository, which remains the developers' reference.
+This page explains how the PC application, the main module and the other modules fit together. It is adapted from `ARCHITECTURE.md` in the Software repository, which remains the developers' reference. (In the V0.0.rc sources the same document is the `README.md` of the code folder.)
 
 For a plain-language walk-through of one trial, read {doc}`../../how-it-works` first.
 
@@ -32,6 +32,16 @@ The previous Beatbox generation used an ATmega as the main module, and its proto
 CLI mode is a development tool, selected when the board is deployed. It replaces the V2 link, so it is never active during an experiment.
 
 The V2 link is a framed serial protocol with a handshake, sequence numbers and a CRC; its frame format is defined once, in the `beatbox_protocol` package, which both the application and the firmware import so that neither side can drift from the other.
+
+**From V0.0.rc: the handshake is confirmed in both directions and carries versions.**
+
+1. When it starts, the main module sends `starting` and `inited` once, then `ready:handshake(status=WAITING,…)` every 0.5 s.
+2. The application sends `ready` when you press *Connect*, and again each time it sees `WAITING` (its first `ready` is lost if the main module was still starting).
+3. The main module answers `ready:handshake(status=RECEIVED,…)` once and the session starts. The application considers the handshake done only then, and gives up after 10 s.
+
+The handshake frame carries three more fields: `proto` (the main module's `beatbox_protocol` version), `build` (the identifier of the code deployed on it) and `mpy` (its MicroPython version). The application writes them in the event log and warns if the protocol versions differ; it still connects. The application installs `beatbox_protocol` with pip and the firmware copies it from a Git submodule, so the two sides can run different versions: the check is the safety net.
+
+Three more facts from the V0.0.rc description of the link (`micropython/doc/host_link.md`): the state messages carry **no time**, so the application stamps an event when it reads the line ({doc}`../data-output`); `done` means the main module sent the CAN commands, not that the actuator moved; after a reconnection without restarting the main module, the application does not know the input levels until one changes.
 
 ## Intents and events
 
@@ -75,13 +85,15 @@ Everything below `main_module.py` is free of hardware imports, so the parsers, d
 | Event on the bus | Becomes for the application |
 | --- | --- |
 | Screen `TOUCH_EVENT` | A pulse on `left_response` / `right_response` |
-| Tunnel `BARRIER_EVENT` / status | The tunnel-crossing pins |
+| Tunnel `BARRIER_EVENT` / status | The tunnel-crossing pins (in V0.0.rc: beam line 0 → `tunnel_1`, line 1 → `tunnel_2`; the tunnel firmware reads one line) |
 | Feeder `REWARD_STATUS` | The `nose_poke` pin (pellet present / taken) |
 | Feeder error or error status | The `feed_alert` pin |
 
-```{admonition} To verify on hardware
+```{admonition} Screen patterns: wrong in the published release, corrected in V0.0.rc
 :class: warning
-The pattern identifiers the application sends (a 4-bit code per screen, for example `0xF` for full white) and the pattern numbers the screen program accepts (`0`–`7`) are defined in different places. Reading the code, they do not appear to be translated into one another; confirm with a real screen before relying on a particular pattern. See {doc}`../../project/status`.
+In the published release (`biorxiv-v1`), the pattern identifiers the application sends (a 4-bit code per screen, for example `0xF` for full white) and the pattern numbers the screen program accepts (`0`–`7`) are defined in different places and are not translated into one another. The developers confirm the consequence in their V0.0.rc roadmap: *"some requested patterns were drawn as other ones"*, and sessions recorded with that firmware have wrong stimulus information for the patterns concerned.
+
+From V0.0.rc the screen program uses the application's codes directly, a test keeps the two tables identical, and the developers checked every code on both screens of their rig. See {doc}`../../project/status` (F4) and {doc}`cli` for the codes.
 ```
 
 ## Repository layout (Software)
@@ -99,5 +111,7 @@ Open-BeatBox_Software/
 ├── ARCHITECTURE.md
 └── README.md
 ```
+
+From V0.0.rc: `deploy_module.py` is in `micropython/tools/`, a generic `micropython/main.py` is copied to every board, `micropython/doc/` and `pc_app/doc/` hold the developers' guides, and `ROADMAP.md` and `CONTRIBUTING.md` sit at the top of the developers' repository ({doc}`../development`).
 
 Where to read next: the CAN specification ({doc}`can-intermodule-protocol`), the command grammar ({doc}`cli`), the workflow ({doc}`deploy`) and {doc}`../development`.

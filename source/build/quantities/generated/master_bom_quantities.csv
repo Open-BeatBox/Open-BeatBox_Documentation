@@ -1,0 +1,53 @@
+csv_line,item_id,module,category,description,unit,required_or_optional,qty_1_box,qty_4_boxes,qty_8_boxes,qty_12_boxes,tutorial_total_per_box,remark
+3,PRT-ENC-001,enclosure,laser-cut part,enclosure base plate,each,required,1,4,8,12,1,
+4,PRT-ENC-002,enclosure,3D-printed part,enclosure support pillar,each,required,4,16,32,48,4,
+5,PRT-ENC-003,enclosure,laser-cut part,"feeder wall panel, layer 1",each,required,1,4,8,12,1,
+6,PRT-ENC-004,enclosure,laser-cut part,"feeder wall panel, layer 2",each,required,1,4,8,12,1,
+7,PRT-ENC-005,enclosure,laser-cut part,"screen wall panel, layer 1",each,required,1,4,8,12,1,
+8,PRT-ENC-006,enclosure,laser-cut part,"screen wall panel, layer 2",each,required,1,4,8,12,1,
+9,PRT-ENC-007,enclosure,laser-cut part,"master-module wall panel, layer 1",each,required,1,4,8,12,1,
+10,PRT-ENC-008,enclosure,laser-cut part,"master-module wall panel, layer 2",each,required,1,4,8,12,1,
+11,PRT-ENC-009,enclosure,laser-cut part,"door wall panel, layer 1",each,required,1,4,8,12,1,
+12,PRT-ENC-010,enclosure,laser-cut part,"door wall panel, layer 2",each,required,1,4,8,12,1,
+13,PRT-ENC-011,enclosure,laser-cut part,enclosure door panel,each,required,1,4,8,12,1,
+14,PRT-ENC-012,enclosure,laser-cut part,door locking element,each,required,1,4,8,12,1,
+15,PRT-ENC-013,enclosure,3D-printed part,enclosure door button,each,required,1,4,8,12,1,
+16,PRT-ENC-014,enclosure,laser-cut part,clear enclosure top panel,each,required,1,4,8,12,1,
+17,FST-NUT-M5-HEX,enclosure,fastening hardware,M5 hex nut,each,required,8,32,64,96,8,
+18,FST-M5X50,enclosure,fastening hardware,M5 × 50 mm socket-head cap screw,each,required,12,48,96,144,12,
+19,FST-M3X8,enclosure,fastening hardware,M3 × 8 mm hex-socket button screw,each,required,16,64,128,192,16,identifier used on more than one row
+20,FST-M3X10,enclosure,fastening hardware,M3 × 10 mm Hex Socket Countersunk Screw,each,required,2,8,16,24,4,identifier used on more than one row
+21,CMP-ENC-BIN,enclosure,purchased component,removable plastic bin,each,required,1,4,8,12,1,
+22,FST-HIN,enclosure,fastening hardware,door hinge,each,required,2,8,16,24,2,
+23,PRT-FDR-001,feeder,3D-printed part,feeder main base,each,required,1,4,8,12,1,
+24,PRT-FDR-002,feeder,3D-printed part,feeder front part,each,required,1,4,8,12,1,
+25,PRT-FDR-003,feeder,3D-printed part,feeder back cover,each,required,1,4,8,12,1,
+26,PRT-FDR-004,feeder,3D-printed part,feeder rotor,each,required,1,4,8,12,1,
+27,PCB-FDR-001,feeder,circuit board,main feeder PCB,each,required,1,4,8,12,1,
+28,PCB-FDR-002,feeder,circuit board,feeder IR barrier PCB,each,required,1,4,8,12,1,
+29,CMP-FDR-MOT,feeder,purchased component,stepper motor,each,required,1,4,8,12,1,
+30,CBL-PICO-3P-150MM,feeder,cable assembly,"3-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 150mm.",each,required,1,4,8,12,1,
+32,PRT-LGT-001,light ring,3D-printed part,light ring base,each,required,1,4,8,12,1,
+33,PRT-LGT-002,light ring,3D-printed part,light ring cap,each,required,1,4,8,12,1,
+34,PRT-LGT-003,light ring,laser-cut part,light diffuser / cover,each,required,1,4,8,12,1,
+35,PCB-LGT-001,light ring,circuit board,light ring PCB,each,required,1,4,8,12,1,
+36,PRT-PBG-001,photobeam gate,3D-printed part,Custom 3D-printed photobeam passage,each,required,1,4,8,12,1,
+37,PRT-PBG-002,photobeam gate,laser-cut part,Custom laser-cut passage back cover,each,required,2,8,16,24,2,
+38,PCB-PBG-001,photobeam gate,circuit board,Custom PCB - Beam gate controller,each,required,1,4,8,12,1,
+39,PCB-PBG-002,photobeam gate,circuit board,Custom PCB - IR beam-break array,each,required,2,8,16,24,2,identifier used on more than one row
+40,PCB-PBG-002,photobeam gate,cable assembly,"Molex PicoBlade cable assembly, 6-pos receptacle-to-receptacle, 1.25mm pitch, 28 AWG, 600mm.",each,required,4,16,32,48,2,identifier used on more than one row
+41,PRT-SCR-001,screen,3D-printed part,display frame,each,required,1,4,8,12,2,tutorial parts tables add up to 2
+42,PRT-SCR-002,screen,3D-printed part,display back cover,each,required,1,4,8,12,2,tutorial parts tables add up to 2
+43,PCB-SCR-001,screen,circuit board,custom main screen PCB,each,required,1,4,8,12,2,tutorial parts tables add up to 2
+44,PCB-SCR-002,screen,circuit board,IR circuit board,each,required,2,8,16,24,4,tutorial parts tables add up to 4
+45,CMP-SCR-TFT-2.8,screen,purchased component,TFT LCD with touchscreen breakout board,each,required,1,4,8,12,2,tutorial parts tables add up to 2
+46,CBL-PICO-3P-50MM,screen,cable assembly,"Molex PicoBlade cable assembly, 3-circuit, double-ended, 50mm length.",each,required,2,8,16,24,4,tutorial parts tables add up to 4
+47,PRT-BMT-001,water bottle mount,3D-printed part,Custom 3D-printed bracket that mounts directly to the exterior wall to secure the water bottle.,each,required,1,4,8,12,1,
+48,TOL-HEXKEY-4MM,various,tool,4 mm hex key,each,optionl,1,4,8,12,1,
+49,TBC-HEXKEY-2.5MM,various,tool,2.5 mm hex key,each,optional,1,4,8,12,1,
+50,TOL-FORC-,"various (screen, light ring)",tool,"Precision stainless steel tweezers, serrated tips, 150mm length.",each,optional,1,4,8,12,,
+51,FST-M3X6,"various (screen, light ring, water bottle mount, photobeam gate)",fastening hardware,"A2 stainless steel button-head socket screw, M3 x 6mm, hex drive.",each,required,39,156,312,468,39,
+52,FST-M3X8,"various (enclosure, feeder)",fastening hardware,M3x8 mm hex socket button screw,each,required,17,68,136,204,16,identifier used on more than one row
+53,FST-M3X10,"various (enclosure, light ring)",fastening hardware,M3x10 mm hex socket button screw,each,required,4,16,32,48,4,identifier used on more than one row
+54,FST-NUT-M3-HEX,"various (enclosure, light ring)",fastening hardware,M3 hex nut,each,required,42,168,336,504,30,tutorial parts tables add up to 30
+55,FST-INS-M3-BRASS,"various (screen, light ring, water bottle mount, feeder)",fastening hardware,"M3 brass threaded insert for plastics, tapered, flush install.",each,required,100,400,800,1200,65,tutorial parts tables add up to 65

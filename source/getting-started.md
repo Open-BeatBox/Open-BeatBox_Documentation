@@ -27,9 +27,10 @@ This page is the map from "I have nothing" to "my first experiment is running". 
 
 ### 2. Order and make the parts
 
-- **Circuit boards:** upload the manufacturing files from the Hardware repository to a PCB service; assembled boards are recommended. See {doc}`hardware/ordering-pcbs`.
+- **Circuit boards:** upload the manufacturing files from the Hardware repository to a PCB service; assembled boards are recommended. See {doc}`hardware/ordering-pcbs`. The designers declared the board files final on 4 December 2026, but no board has been made from the final files yet, and their step-by-step ordering tutorial is still to come ({ref}`pcbs-status`).
+- **Several boxes:** {doc}`build/quantities` gives the boards and components for 4, 8 and 12 boxes.
 - **Purchased components:** motor, screens, connectors, cables, power supply, camera — listed in the BOM and in {doc}`hardware/pcbs`.
-- **Plastic and acrylic parts:** 3D-print and laser-cut from the files in the Hardware repository. See {doc}`build/fabrication` and {doc}`hardware/mechanical`.
+- **Plastic and acrylic parts:** 3D-print and laser-cut from the files in the Hardware repository. See {doc}`build/fabrication` and {doc}`hardware/mechanical`. The mechanical files are not final yet: the designers are making a last pass.
 
 ```{admonition} Git LFS
 :class: tip
@@ -38,7 +39,7 @@ The large `.STEP` and `.zip` files in the Hardware repository are stored with Gi
 
 ### 3. Flash the module boards
 
-Each module board must receive its firmware **before** it is closed inside its housing. This needs a USB cable and a computer, but not a programmer's knowledge. Follow {doc}`hardware/flashing-cards`.
+Each module board must receive its firmware **before** it is closed inside its housing. This needs a USB cable and a computer, but not a programmer's knowledge. Follow {doc}`hardware/flashing-cards`. That page gives the commands for the published release and, separately, for the developers' newer version V0.0.rc.
 
 ### 4. Assemble the modules
 
@@ -58,7 +59,7 @@ Install Python (via conda), the application and its dependencies, then start the
 
 ### 8. Run your experiment
 
-Choose a stage, enter the animal's details, press start. The stages build on each other from "learn that food comes from the feeder" to "choose the correct screen":
+Choose a stage, enter the animal's details, press start. If you run several boxes, start one application per box: the animal's details are recorded for every box of a window ({doc}`software/pc-app`). The stages build on each other from "learn that food comes from the feeder" to "choose the correct screen":
 
 | Stage | In one sentence |
 | --- | --- |

@@ -6,6 +6,11 @@ This is the **specification of the messages** that the main module and the perip
 This protocol is under active development and may change as the firmware evolves. The specification below is the Software repository document `micropython/beatbox_intermodule_protocol.MD`; section 8 lists where the **current code differs** from it. Record the software version when you integrate with it.
 ```
 
+```{admonition} Two versions
+:class: important
+The tables below are the specification of the published release (`biorxiv-v1`). The developers' version V0.0.rc changes three things, each marked **From V0.0.rc** where it applies: a reserved module number for bench traffic (section 2.3), the screen pattern codes (section 4.3) and the infrared barrier payloads (section 4.5). Section 8 gives the state of each difference in both versions.
+```
+
 ## In plain words
 
 - **CAN** is a two-wire network on which every message is broadcast to every module. Each message carries an **11-bit identifier** and **0 to 8 bytes of data**.
@@ -73,6 +78,8 @@ Payload is 0..8 bytes. RTR is not used.
 | BROADCAST target  | 0xF |
 
 No response may use `MODULE=0xF`.
+
+**From V0.0.rc**, `MODULE=0xE` (`BENCH`) is reserved for the timing bench: the main module sends bench requests with it, and each module answers with its own module ID, `TYPE=11`, `CMD=11`. Command 3 of the module-specific responses is therefore reserved on every module. This traffic exists only on boards deployed in bench mode.
 
 ## 3) Common namespace (`TYPE=00` / `TYPE=01`)
 
@@ -231,6 +238,21 @@ Screen side is encoded by module ID, so payload has no side field.
 | 11   | 00  | DISPLAY_PATTERN_ACK | Response  | P3           | `pattern_id:uint8` |
 | 11   | 01  | TOUCH_EVENT         | Response  | P2           | `touch:uint8` (`1` touched) |
 
+**From V0.0.rc** the specification enumerates `pattern_id`. It is the same 4-bit code that the PC application sets on the screen's pattern pins; the main module forwards it unchanged.
+
+| `pattern_id` | Name         | Drawing |
+|--------------|--------------|---------|
+| `0x0`        | `FULL_BLACK` | black screen |
+| `0x1`        | `BLINK`      | white then black, alternating every 200 ms |
+| `0x2`        | `H_LINES`    | white horizontal lines on black |
+| `0x4`        | `V_LINES`    | white vertical lines on black |
+| `0x6`        | `GRID`       | horizontal + vertical lines |
+| `0x8`        | `DIAG_TRBL`  | diagonal stripes, top-right to bottom-left |
+| `0x9`        | `DIAG_TLBR`  | diagonal stripes, top-left to bottom-right |
+| `0xF`        | `FULL_WHITE` | white screen |
+
+Any other value is logged and ignored: the screen keeps its current image and sends no `DISPLAY_PATTERN_ACK`. The reference table is in the `beatbox_protocol` package; the screen program keeps its own copy to save memory, and a host test checks that the two are identical.
+
 ### 4.4 Lighting (`MODULE=0x6`)
 
 | TYPE | CMD | Name           | Direction | Default PRIO | Payload |
@@ -249,6 +271,16 @@ Screen side is encoded by module ID, so payload has no side field.
 | 10   | 00  | GET_BARRIER_STATUS | Request   | P3           | none |
 | 11   | 00  | BARRIER_STATUS     | Response  | P3           | `barrier:uint8` (`0` clear, `1` blocked) |
 | 11   | 01  | BARRIER_EVENT      | Response  | P2           | `barrier:uint8` (`1` on edge event) |
+
+**From V0.0.rc** the specification gives the payloads the code sends (they were already those of the code in the published release, see section 8):
+
+| TYPE | CMD | Name               | Direction | Default PRIO | Payload |
+|------|-----|--------------------|-----------|--------------|---------|
+| 10   | 00  | GET_BARRIER_STATUS | Request   | P3           | none (also accepted on the broadcast ID) |
+| 11   | 00  | BARRIER_STATUS     | Response  | P3           | `mask:uint8, last_line:uint8`: bit *n* of `mask` set = line *n* broken; `last_line` = last line that changed, `0xFF` if none |
+| 11   | 01  | BARRIER_EVENT      | Response  | P2           | `line:uint8, state:uint8` (`1` broken, `0` clear) |
+
+Events are sent for both edges, in time order, by a task that runs every 10 ms. A line changes at most once every 10 ms (debounce). From V0.0.rc each pass also sends the pin's level again if it differs from the last state sent, so that a break shorter than 10 ms gives a "broken", then a "clear" 10–20 ms later; in the published release such a short break could leave the line reported as broken. One line is configured in V0.0.rc (`IR_BARRIER_LINES` in `libs/bb_pin_map.py`). The main module maps line 0 to the application's input `tunnel_1` and line 1 to `tunnel_2`.
 
 ## 5) Arbitration behavior
 
@@ -291,14 +323,16 @@ If a module later needs more than 4 module-specific operations, use either:
 
 ## 8) Where the current code differs from this specification
 
-The specification above is the version of 6 October 2026 (ICM GitLab commit `1fda77b`, in the Software repository since release `biorxiv-v1`), which brought the feeder section in line with the code: `REWARD_STATUS` payload, `REWARD_ON` / `REWARD_OFF`, pellet presence reporting and the 1/25 disc step. The developers confirmed that **the firmware is the reference** (its values were tested and adjusted on hardware). The points below still differ; trust the right-hand column.
+The specification above is the version of 6 October 2026 (ICM GitLab commit `1fda77b`, in the Software repository since release `biorxiv-v1`), which brought the feeder section in line with the code: `REWARD_STATUS` payload, `REWARD_ON` / `REWARD_OFF`, pellet presence reporting and the 1/25 disc step. The developers confirmed that **the firmware is the reference** (its values were tested and adjusted on hardware). The points below differ in the published release (`biorxiv-v1`); trust the code column. The last column gives the state in the developers' version V0.0.rc, read from its specification and code.
 
-| Area | Specification above | Current code |
-| --- | --- | --- |
-| **IR barrier events** | `BARRIER_EVENT` payload `barrier:uint8` | Payload is two bytes: `[line_index, state]` (`state` `1` = beam broken, `0` = clear), one event per accepted edge, debounced at 10 ms |
-| **IR barrier status** | `BARRIER_STATUS` payload `barrier:uint8` | Payload is `[mask, last_triggered_line]`, with one bit per beam in `mask` (same `CMD=00` response) |
-| **Lighting `TURN_OFF`** | Optional group; empty = all | As specified from the CLI. The V2 mapping always sends the group byte, because white and red are driven independently |
-| **Screen pattern numbers** | `pattern_id:uint8` (not enumerated) | The screen program accepts `0` black, `1` white, `2` blink, `3` vertical lines, `4` horizontal lines, `5` grid, `6` and `7` the two diagonals. The V2 mapping sends the application's 4-bit pattern code, which uses different numbers (see {doc}`architecture`) |
+| Area | Specification of the release | Code of the release | In V0.0.rc |
+| --- | --- | --- | --- |
+| **IR barrier events** | `BARRIER_EVENT` payload `barrier:uint8` | Payload is two bytes: `[line_index, state]` (`state` `1` = beam broken, `0` = clear), one event per accepted edge, debounced at 10 ms | **Resolved**: the specification gives the two-byte payload (section 4.5). The code also corrects short breaks |
+| **IR barrier status** | `BARRIER_STATUS` payload `barrier:uint8` | Payload is `[mask, last_triggered_line]`, with one bit per beam in `mask` (same `CMD=00` response) | **Resolved**: the specification gives `mask, last_line` |
+| **Lighting `TURN_OFF`** | Optional group; empty = all | As specified from the CLI. The V2 mapping always sends the group byte, because white and red are driven independently | Unchanged |
+| **Screen pattern numbers** | `pattern_id:uint8` (not enumerated) | The screen program accepts `0` black, `1` white, `2` blink, `3` vertical lines, `4` horizontal lines, `5` grid, `6` and `7` the two diagonals. The V2 mapping sends the application's 4-bit pattern code, which uses different numbers (see {doc}`architecture`), so some patterns are drawn as others | **Resolved**: the screens accept the application's codes and the specification lists them (section 4.3) |
+
+One point of the V0.0.rc sources is flagged by the developers themselves: comments in the feeder program describe a reward step as a twentieth of a turn and 20 attempts as one full turn, while the code uses 1/25 of a turn per attempt. The specification above says 1/25; which value is intended is to be confirmed.
 
 ## Related
 

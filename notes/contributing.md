@@ -9,4 +9,5 @@ Quick checklist for a documentation pull request:
 - [ ] New terms are in the glossary
 - [ ] Claims were checked against the code or design files; uncertain points are in `source/project/status.md`
 - [ ] Images are small and have alt text
+- [ ] If the Master BOM, a tutorial's parts table, `boards_per_box.csv` or a board BOM copy changed: `python tools/quantity_planner.py` was run and `python tools/quantity_planner.py --check` passes
 - [ ] The changelog (`notes/changelog.md`) has an entry
