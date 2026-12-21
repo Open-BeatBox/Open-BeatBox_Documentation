@@ -1,101 +1,139 @@
-# Ordering the V3 circuit boards
+# How to order PCBs for your first BEATBox V3
 
-Use this guide to prepare a JLCPCB quote for Open-BEATBox V3. Choose assembled boards if you want the supplier to fit components, or bare boards if your lab will handle assembly. The designers recommend assembled boards for this project. Each builder uploads the files and places the order from their own account: JLCPCB does not let one account share an order with another. The guide does not place an order.
+Never ordered a circuit board before? Start by preparing **one quote for the main board**. Once you know the steps, repeat them for the other board designs. You don't need to install KiCad or open the design files to prepare the quote. You place the order from your own JLCPCB account: JLCPCB does not let one account share an order with another.
 
-```{admonition} Before using the files
+**The designers recommend assembled boards.** The supplier makes the board and fits the parts you approve. A **bare board** is just the board, with no electronic parts fitted. Choose bare boards only if someone in your lab can source and solder the parts.
+
+```{admonition} Prepare the quote now. Wait before paying.
 :class: important
-The [public manufacturing files](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics) below are the snapshot documented on 17 December 2026, not an approved cart or a hardware test. Check that the release you intend to build matches the files provided to you. Do not mix a Gerber archive, BOM or placement file from different revisions. Confirm the settings marked for review before submitting an order.
+The links below point to a [versioned public file set](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics) so you can find the right files and learn the process. Before you order, ask the BEATBox team to confirm **which file revision to use**, the fabrication settings, and which parts the supplier should fit. The public file set isn't a confirmed production cart.
 ```
 
-## 1. Prepare one file set per board design
+## 1. Count the boards you need
 
-| File in `production/` | What it does | Which route uses it? |
+Pick the number of **standard V3 boxes** you're building. Each design is ordered separately. For example, two boxes need **2 main boards, 4 screen controllers and 12 infrared curtains**.
+
+```{raw} html
+<div class="bb-planner" id="bb-order-planner">
+  <p><label for="bb-boxes"><strong>How many boxes?</strong></label>
+  <input type="number" id="bb-boxes" min="1" max="999" step="1" value="1" inputmode="numeric" style="width: 5rem"></p>
+  <p role="status" id="bb-order-total">1 standard V3 = 14 boards in total.</p>
+  <div class="bb-scroll" style="overflow-x: auto"><table class="docutils align-default">
+  <thead><tr><th scope="col">Board and files</th><th scope="col">Per box</th><th scope="col">For your build</th></tr></thead>
+  <tbody>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_RPI_shield_V1/production">Main board</a><small> BB_RPI_shield_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="2"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_screen_main_V1/production">Screen controller</a><small> BB_screen_main_V1</small></th><td>2</td><td class="bb-count">2</td></tr>
+<tr data-per-box="6"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_IR_light_curtain_V2_38k/production">Infrared curtain</a><small> BB_IR_light_curtain_V2_38k</small></th><td>6</td><td class="bb-count">6</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_feeder_main_V1/production">Pellet feeder controller</a><small> BB_feeder_main_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_feeder_IRBarrier_V1/production">Feeder pellet sensor</a><small> BB_feeder_IRBarrier_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_lighting_V1/production">Lighting ring</a><small> BB_lighting_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_tunnel_V1/production">Tunnel controller</a><small> BB_tunnel_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/BB_nosepoke_V1/production">Nosepoke board</a><small> BB_nosepoke_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+  </tbody></table></div>
+  <noscript><p>The total column is shown for one box. Multiply each quantity by the number of boxes you are building.</p></noscript>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById("bb-order-planner");
+  const boxes = panel.querySelector("#bb-boxes");
+  const rows = Array.from(panel.querySelectorAll("tr[data-per-box]"));
+  function update() {
+    const n = Number(boxes.value);
+    if (!Number.isInteger(n) || n < 1 || n > 999) {
+      rows.forEach(row => row.querySelector(".bb-count").textContent = "—");
+      panel.querySelector("#bb-order-total").textContent = "Enter a whole number from 1 to 999.";
+      return;
+    }
+    let total = 0;
+    rows.forEach(row => {
+      const count = n * Number(row.dataset.perBox);
+      row.querySelector(".bb-count").textContent = count;
+      total += count;
+    });
+    panel.querySelector("#bb-order-total").textContent =
+      n + (n === 1 ? " standard V3 = " : " standard V3s = ") + total + " boards in total.";
+  }
+  boxes.addEventListener("input", update);
+  update();
+})();
+</script>
+```
+
+These are the boards you need to build, **not necessarily the quantities the supplier will sell**. If the supplier requires a minimum, record both numbers so you can see how many spares you're paying for. The count includes one nosepoke board per box, which the standard V3 assembly tutorials do not build. For a build without a standard module, check {doc}`pcbs` and {doc}`../build/quantities` rather than guessing which boards to remove.
+
+## 2. Download the files for your first board
+
+Start with the **Main board** folder above. Keep the files together in a folder named for that board and its revision. On GitHub, open each file and use its download control; don't copy the text from the web preview. Use all the files from the **same revision**.
+
+| File you see | What it tells the factory | When to upload it |
 | --- | --- | --- |
-| `<board>.zip` | Gerber and drill files for the empty board | Both |
-| `bom.csv` | What to fit: designators, footprint, quantity, value and supplier reference | Assembled |
-| `positions.csv` | Where to fit it: coordinates, rotation and side (CPL) | Assembled |
-| `designators.csv` | Extra reference for cross-checking the board; not a replacement for the CPL | Reference only |
+| The board's `.zip` file (Gerbers and drill files) | What shape to make the board and where to drill | Always. Keep it zipped. |
+| `bom.csv` (bill of materials) | Which electronic parts to fit | Only for assembly |
+| `positions.csv` (component placement list, or CPL) | Where each part goes, which way it faces and which side it goes on | Only for assembly |
+| `designators.csv` | A reference list of the part labels printed on the board | Keep for reference. It is not the CPL. |
 
-Upload the Gerber ZIP intact. If it is a tiny text file rather than an archive, get the actual Git LFS file from the repository or run `git lfs pull` in the matching checkout. Compare its preview with the board outline, holes and connectors for that design.
+**ZIP won't open or upload?** If the download is a tiny text file, you probably got a Git LFS pointer. Download the actual ZIP from the file's GitHub page, or ask the team for the production archive. Don't upload the pointer or a ZIP of the entire repository.
 
-## 2. Choose a route
+## 3. Prepare the quote at JLCPCB
 
-<details open>
-<summary><strong>Assembled boards · fabrication and component fitting</strong></summary>
-
-1. Upload the Gerber ZIP and check the outline, holes and layer preview.
-2. Check the fabrication settings for this revision. The design README recommends **lead-free HASL**; that is guidance, not a confirmed setting for every board. Ask the designers before accepting an unverified thickness, stackup, finish or panel setup.
-3. Enable PCB assembly. Select the side or sides only after checking what the supplier should fit. A part on the bottom in the placement file may instead be a connector, placeholder or manual-fit part.
-4. Upload the matching `bom.csv` and `positions.csv` as BOM and CPL. Check that their designators match and review missing, unmatched or unexpected rows. See [JLCPCB’s BOM and CPL guidance](https://jlcpcb.com/help/article/advice-for-bom-and-cpl-files-preparation).
-5. In the placement preview, check footprint, physical orientation and polarity. Pay particular attention to connectors, LEDs and diodes. If a part is unavailable, have any substitute checked for electrical and mechanical compatibility before accepting it.
-6. Review the board and assembly quantities, supplier minimums, everything excluded from assembly, total price and lead time. Save the quote details and revision before ordering.
-
-</details>
+1. **Upload the board ZIP first.** In the preview, check that the board looks like the one you selected. Look at its outline and connector holes. Enter the number for **this design**, not the total number of boards in the box.
+2. **Check the board settings.** If the site asks for thickness, layer stack, finish or panel settings, use the values confirmed for that exact board revision. The design README recommends lead-free HASL as a finish; that isn't a complete set of approved options. Save the quote as a draft if you're missing a value.
+3. **Choose assembly if you want parts fitted.** Turn on PCB assembly and use the confirmed side or sides. Upload `bom.csv` as the BOM and `positions.csv` as the CPL. If you're ordering **bare boards**, leave assembly off and skip straight to the final review.
+4. **Review the parts list and picture of the assembled board.** Check that the selected parts match the list. In the preview, pay particular attention to connectors, LEDs and diodes. If you're new to this, save a screenshot and ask the BEATBox team to check the part orientation before you pay. See [JLCPCB’s BOM and placement guide](https://jlcpcb.com/help/article/advice-for-bom-and-cpl-files-preparation).
 
 <details>
-<summary><strong>Bare boards · fabrication only</strong></summary>
+<summary><strong>What if JLCPCB flags or can't find a part?</strong></summary>
 
-1. Upload the same revision-pinned Gerber ZIP and inspect the preview.
-2. Confirm fabrication settings, quantity and price; leave PCB assembly off. No BOM or CPL upload is needed for fabrication only.
-3. Plan the full component purchase and assembly separately. Check that your workshop has the tools and skills for fine-pitch parts, as well as a way to inspect the assembled boards.
+Write down the designator (the part’s label on the board, such as J401), the warning and any suggested replacement. Ask whether it should be fitted by JLCPCB, fitted by hand, or left empty. Don't accept an automatic substitute or drop a line to clear a warning. A location on the underside in the preview does not by itself mean you should buy assembly for both sides.
 
 </details>
+
+## 4. Before you pay
+
+Send the BEATBox team your first-board quote and placement preview for review. Include **the file revision, chosen settings, board count, flagged parts and anything the supplier won't fit**. Once that's resolved, repeat the process for each remaining board design. Review the total price, shipping and lead time across all designs.
+
+**Don't forget the parts that don't come in the PCB order.** The displays, power supply, cables, feeder motor and enclosure are separate. Check the {doc}`../build/bom` and the [electronics parts list](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/README.md#additional-components-to-order). The specified standard feeder motor is the [Gotronic 14HM11-0404S](https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm) (code 31115).
 
 <details>
-<summary><strong>What to check when a part is missing or flagged</strong></summary>
+<summary><strong>Quick check before placing the order</strong></summary>
 
-Look up the exact board designator in the matching schematic and PCB. Distinguish **supplier-fitted**, **manually fitted/off-board**, **intentionally unpopulated**, and **still unknown**. A blank supplier number, an unmatched placement, or stock status is not permission to drop a part or accept a default substitute. Check the BOM/CPL preview again after adjustments.
+- The team confirmed which revision to order, the settings and what the supplier should fit.
+- Each design uses its own matching ZIP, BOM and CPL (or just ZIP for bare boards).
+- The quote has the right quantity for each design and lists any supplier-forced extras.
+- Each missing or flagged part is accounted for, including parts you will fit yourself.
+- You know what’s in the PCB quote, what to buy separately, and when each will arrive.
 
 </details>
 
-## 3. Check quantities and separate purchases
+## When the boards arrive
 
-A standard V3 configuration in this manual uses **14 physical boards across eight designs**. Two standard boxes need **28 physical boards**: two MAIN, two feeder MAIN, two feeder IR barriers, two lighting, two nosepoke, two tunnels, four screen MAIN and twelve IR curtains. The count includes one nosepoke board per box, which the standard V3 assembly tutorials do not build. This is the build count, not the supplier minimum or a recommendation about spares. For other quantities and configurations, use {doc}`../build/quantities` and {doc}`pcbs`.
+Count the boards and check for visible damage, unexpected missing parts or connectors facing the wrong way. Keep a note of the revision you ordered, and for the main board which revision it is ({ref}`pcbs-status`). **Before flashing**, confirm that the firmware pin map matches the physical board revision, especially the main board. If you haven't confirmed the match, ask the maintainers before following {doc}`flashing-cards`.
 
 <details>
-<summary><strong>Off-board checklist · cables, displays and mechanics</strong></summary>
+<summary><strong>For the lab reviewer: what the public files do and do not establish</strong></summary>
 
-The [hardware README lists examples](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/README.md#additional-components-to-order): 12 V supply, screen and tunnel PicoBlade cables, DB9 cables, USB-C cable, two displays per standard box, a feeder motor and a camera example. Cross-check options and quantities against the {doc}`../build/bom` and the module tutorials. For the standard feeder, the specified motor is the [Gotronic 14HM11-0404S](https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm) (NEMA 14, code 31115). A PCB assembly quote does not include these off-board parts or the enclosure.
+The public snapshot shows four copper layers for the eight designs. Its placement lists include mechanical holes, test points, jumpers and some entries with no BOM line. The screen controller's two bottom entries are placeholders in that snapshot. See the [versioned hardware README](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/README.md) and {doc}`pcbs` for the file-level reference. These are observations about the exports, not approved fabrication or assembly settings. They were read from the `production/` files at commit `3732b3d`; if the designers give you files from a later revision, read them again from those files.
+
+**Placement entries by side**, from the `Layer` column of `positions.csv`. A placement entry is a position in the export. It does not show that the supplier will fit the part, or that the part is fitted at all: it may be a connector fitted by hand, a placeholder or an unpopulated position.
+
+| Board | Placement entries on top | Placement entries on bottom |
+| --- | ---: | --- |
+| `BB_RPI_shield_V1` | 136 | none |
+| `BB_feeder_main_V1` | 107 | none |
+| `BB_feeder_IRBarrier_V1` | 4 | 1 (`U101`, the photo-interrupter) |
+| `BB_lighting_V1` | 103 | none |
+| `BB_screen_main_V1` | 85 | 2 (`BOM401`, `BOM402`: value `M20-7822046`, footprint named `Placeholder`) |
+| `BB_IR_light_curtain_V2_38k` | 29 | none |
+| `BB_tunnel_V1` | 85 | none |
+| `BB_nosepoke_V1` | 82 | 1 (`U501`, the photo-interrupter) |
+
+**Positions without a BOM line.** On seven boards `positions.csv` lists designators that `bom.csv` does not: those beginning with `H`, `TP` and `JP` (in KiCad's usual naming, mounting holes, test points and jumpers; `JP` on the screen board only) and, on six of the boards, one connector (`J204`, `J303` or `J304`). No component is specified for these positions; whether they are meant to stay empty is a question for the designers.
+
+**LCSC part numbers.** The last column of `bom.csv` is headed *LCSC Part #*, but it does not always hold an LCSC number (the letter C followed by digits):
+
+```{include} ../build/quantities/generated/board_bom_summary.inc
+```
+
+On four boards (`BB_feeder_main_V1`, `BB_feeder_IRBarrier_V1`, `BB_screen_main_V1`, `BB_nosepoke_V1`) the column holds manufacturer references (for example `RP2040`) where it is filled, and no LCSC number at all. Rows with an empty column are mostly resistors and capacitors given by value only; they also include a few named parts, for example the USB-serial chip `FT234XD` on the main board. Check each match before assigning a supplier reference; do not copy it from another board without confirming value, footprint and manufacturer part ({doc}`../build/quantities`).
 
 </details>
-
-## 4. Stop for review before ordering
-
-- [ ] One recorded revision and one consistent production set for each board.
-- [ ] Fabrication settings and assembly sides confirmed for the chosen revision.
-- [ ] Every missing, manual-fit or intentionally unpopulated part accounted for.
-- [ ] Preview checked for connector orientation, polarity and rotations.
-- [ ] Supplier minimum, ordered quantities, assembly exclusions, total cost and delivery checked.
-
-## Reference: what the 17 December public files contain
-
-These facts were read from the `production/` files at commit `3732b3d`. They are observations, not order instructions. If the designers have given you files from a later revision, read these facts again from those files: counts, sides and part numbers may differ.
-
-- **Layers.** Every Gerber archive contains four copper layers (`F_Cu`, `In1_Cu`, `In2_Cu`, `B_Cu`): the eight designs are four-layer boards.
-- **Placement entries by side**, from the `Layer` column of `positions.csv`. A placement entry is a position in the export. It does not show that the supplier will fit the part, or that the part is fitted at all: it may be a connector fitted by hand, a placeholder or an unpopulated position.
-
-  | Board | Placement entries on top | Placement entries on bottom |
-  | --- | ---: | --- |
-  | `BB_RPI_shield_V1` | 136 | none |
-  | `BB_feeder_main_V1` | 107 | none |
-  | `BB_feeder_IRBarrier_V1` | 4 | 1 (`U101`, the photo-interrupter) |
-  | `BB_lighting_V1` | 103 | none |
-  | `BB_screen_main_V1` | 85 | 2 (`BOM401`, `BOM402`: value `M20-7822046`, footprint named `Placeholder`) |
-  | `BB_IR_light_curtain_V2_38k` | 29 | none |
-  | `BB_tunnel_V1` | 85 | none |
-  | `BB_nosepoke_V1` | 82 | 1 (`U501`, the photo-interrupter) |
-
-- **Positions without a BOM line.** On seven boards `positions.csv` lists designators that `bom.csv` does not: those beginning with `H`, `TP` and `JP` (in KiCad's usual naming, mounting holes, test points and jumpers; `JP` on the screen board only) and, on six of the boards, one connector (`J204`, `J303` or `J304`). No component is specified for these positions; whether they are meant to stay empty is a question put to the designers.
-- **LCSC part numbers.** The last column of `bom.csv` is headed *LCSC Part #*, but it does not always hold an LCSC number (the letter C followed by digits):
-
-  ```{include} ../build/quantities/generated/board_bom_summary.inc
-  ```
-
-  On four boards (`BB_feeder_main_V1`, `BB_feeder_IRBarrier_V1`, `BB_screen_main_V1`, `BB_nosepoke_V1`) the column holds manufacturer references (for example `RP2040`) where it is filled, and no LCSC number at all. Rows with an empty column are mostly resistors and capacitors given by value only; they also include a few named parts, for example the USB-serial chip `FT234XD` on the main-module board. Check each match before assigning a supplier reference; do not copy it from another board without confirming value, footprint and manufacturer part ({doc}`../build/quantities`).
-
-## After the boards arrive
-
-- [ ] Count the boards against {doc}`pcbs`.
-- [ ] Note the commit of the files you ordered from, and for the main-module board which revision it is ({ref}`pcbs-status`).
-- [ ] Inspect visually: connectors seated, no solder bridges, correct orientation.
-- [ ] **Before flashing:** confirm that the firmware pin map matches the actual PCB revision, especially the MAIN shield. If the combination has not been confirmed, stop and ask the maintainers. Once confirmed, follow {doc}`flashing-cards` before closing each board into its housing.
