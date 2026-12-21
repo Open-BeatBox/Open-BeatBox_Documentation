@@ -55,7 +55,7 @@ A standard V3 configuration in this manual uses **14 physical boards across eigh
 <details>
 <summary><strong>Off-board checklist · cables, displays and mechanics</strong></summary>
 
-The [hardware README lists examples](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/README.md#additional-components-to-order): 12 V supply, screen and tunnel PicoBlade cables, DB9 cables, USB-C cable, two displays per standard box, a feeder motor and a camera example. Cross-check options and quantities against the {doc}`../build/bom` and the module tutorials. For the standard feeder, the specified motor is the [Gotronic 14HM11-0404S](https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm) (NEMA 14, code 31115). The current Master BOM link goes to a different motor, 17HS15-0404S. Use the specified reference, not the older link. A PCB assembly quote does not include these off-board parts or the enclosure.
+The [hardware README lists examples](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/47f3a5f356e2c14b554b5526ec95740badb274b7/electronics/README.md#additional-components-to-order): 12 V supply, screen and tunnel PicoBlade cables, DB9 cables, USB-C cable, two displays per standard box, a feeder motor and a camera example. Cross-check options and quantities against the {doc}`../build/bom` and the module tutorials. For the standard feeder, the specified motor is the [Gotronic 14HM11-0404S](https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm) (NEMA 14, code 31115). A PCB assembly quote does not include these off-board parts or the enclosure.
 
 </details>
 
