@@ -26,13 +26,19 @@ first-power-up
 
 ## Start the step-by-step guide
 
-::::{grid} 1 1 1 1
+::::{grid} 1 1 2 2
 :gutter: 3
 
-:::{grid-item-card} Module-by-module assembly
-Follow the six Sphinx tutorials for the frame, bottle mount, feeder, light ring, photobeam gate, and screen. Each tutorial uses identifiers from the Master BOM and includes the available supporting media.
+:::{grid-item-card} Written module-by-module tutorials
+Follow the six step-by-step guides for the frame, bottle mount, feeder, light ring, photobeam gate, and screens. Each guide uses identifiers from the Master BOM and includes supporting photos and videos.
 
-{doc}`Open the modular Sphinx guide <assembly-tutorials/tutorials_index>`
+{doc}`Open the step-by-step assembly tutorials <assembly-tutorials/tutorials_index>`
+:::
+
+:::{grid-item-card} Interactive bench checklist
+Track your progress through all 7 canonical build steps locally in the browser, filter by cautions, search part IDs, and export/print your build log. Auto-generated from the written guides.
+
+<a href="../../beatbox-assembly-tutorial.html">Open the interactive assembly checklist</a>
 :::
 
 ::::
@@ -57,11 +63,11 @@ Follow the [water bottle mount tutorial](assembly-tutorials/modules/mod-bmt-asse
 
 ### Step 3 — Build the feeder module
 
-Follow the [feeder module tutorial](assembly-tutorials/modules/mod-fdr-aseembly.md) to assemble the housing, electronics, motor, and rotor.
+Follow the [feeder module tutorial](assembly-tutorials/modules/mod-fdr-assembly.md) to assemble the housing, electronics, motor, and rotor.
 
 ### Step 4 — Build the light ring module
 
-Follow the [light ring tutorial](assembly-tutorials/modules/mod-lgt.md) to assemble the housing, PCB, cap, and diffuser.
+Follow the [light ring tutorial](assembly-tutorials/modules/mod-lgt-assembly.md) to assemble the housing, PCB, cap, and diffuser.
 
 ### Step 5 — Build the photobeam gate
 
@@ -69,7 +75,7 @@ Follow the [photobeam gate tutorial](assembly-tutorials/modules/mod-pbg-assembly
 
 ### Step 6 — Build the screen modules
 
-Follow the [screen module tutorial](assembly-tutorials/modules/mod-scr-assembly.md) to build both touchscreen modules and install their controller PCBs, IR boards, and cabling.
+Follow the [screen module tutorial](assembly-tutorials/modules/mod-scr-assembly.md) to build both screen modules (responses detected by infrared light curtains, no touch input) and install their controller PCBs, IR boards, and cabling.
 
 ### Step 7 — Integrate and validate the system
 

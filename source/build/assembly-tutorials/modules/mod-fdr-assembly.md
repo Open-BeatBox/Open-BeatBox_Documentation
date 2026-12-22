@@ -78,7 +78,7 @@ Complete reference in [module BOM](../BOM.csv).
 
 ### 2.4  Install the main feeder PCB
 
-1. Connect the `CBL-PICO-3P-150MM` PicoBlade cableto the `PCB-FDR-001`
+1. Connect the `CBL-PICO-3P-150MM` PicoBlade cable to `PCB-FDR-001`.
 2. Route all cables so they remain clear of the PCB mounting points and housing edges.
 3. Position `PCB-FDR-001` in `PRT-FDR-001`.
 4. Secure it with three `FST-M3X6-SHCS` M3 × 6 mm screws.
@@ -93,8 +93,8 @@ Complete reference in [module BOM](../BOM.csv).
 
 1. Install the required `FST-NUT-M3-HEX` M3 nut in the rotor assembly  `PRT-FDR-004`.
 2. Insert one `FST-M3X8-SHCS` M3 × 8 mm screw through the intended access point.
-3. Identify on the steppet motor shaft (or axle) the flat side (also known ar D-shaft). 
-4. The rotor `PRT-FDR-004` goes onto the shaft. Align the side screw directly over the flat face of the motor shaft. Tighten the screw (though the access hole on the `PRT-FDR-001`) to force its tip flat against the motor shaft's flat surface, creating a mechanical lock.
+3. Identify the flat side (also known as a D-shaft) on the stepper motor shaft (or axle).
+4. Slide the rotor `PRT-FDR-004` onto the shaft. Align the side screw directly over the flat face of the motor shaft. Tighten the screw (through the access hole on `PRT-FDR-001`) to force its tip flat against the motor shaft's flat surface, creating a mechanical lock.
 
 ## 5. Install the feeder front
 

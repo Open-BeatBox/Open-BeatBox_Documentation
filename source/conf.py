@@ -13,6 +13,7 @@ release = "draft"
 
 extensions = [
     "assembly_videos",
+    "bom_table",
     "myst_parser",
     "sphinx_design",
 ]
@@ -36,9 +37,18 @@ html_title = "Open-BEATBox Documentation"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 html_favicon = "_static/favicon.png"
-html_logo = "_static/beatbox-logo.png"
 
 html_theme_options = {
+    "light_logo": "beatbox-logo.png",
+    "dark_logo": "beatbox-logo-dark.png",
+    "announcement": (
+        '<a href="/" style="color:inherit;font-weight:600;text-decoration:none;">'
+        "← Open-BEATBox Project Website</a>"
+        ' &nbsp;·&nbsp; <a href="/docs/beatbox-assembly-tutorial.html" style="color:inherit;text-decoration:underline;">'
+        "Interactive Assembly Checklist</a>"
+        ' &nbsp;·&nbsp; <a href="https://github.com/Open-BeatBox" style="color:inherit;text-decoration:underline;">'
+        "GitHub</a>"
+    ),
     "light_css_variables": {
         "color-brand-primary": "#0891b2",
         "color-brand-content": "#0e7490",
@@ -50,6 +60,26 @@ html_theme_options = {
     "source_repository": "https://github.com/Open-BeatBox/Open-BeatBox_Documentation/",
     "source_branch": "main",
     "source_directory": "source/",
+    "footer_icons": [
+        {
+            "name": "Project Website",
+            "url": "https://open-beatbox.github.io/",
+            "html": "Website",
+            "class": "",
+        },
+        {
+            "name": "GitHub",
+            "url": "https://github.com/Open-BeatBox",
+            "html": "GitHub",
+            "class": "",
+        },
+        {
+            "name": "Discussions",
+            "url": "https://github.com/Open-BeatBox/Open-BeatBox.github.io/discussions",
+            "html": "Discussions",
+            "class": "",
+        },
+    ],
 }
 
 myst_enable_extensions = [

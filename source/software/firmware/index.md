@@ -4,8 +4,8 @@ The **firmware** is the program inside each module's microcontroller. It reads t
 
 ```{admonition} Where is the firmware published?
 :class: important
-- **The firmware source is in the Software repository**, in [`micropython/`](https://github.com/Open-BeatBox/Open-BeatBox_Software/tree/main/micropython), together with the PC application.
-- The separate [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware) repository (licence GPL-3.0) is **reserved for stand-alone firmware releases** and currently holds only its licence and README: *no firmware source has been published there yet*.
+- **The firmware source is in the Software repository**, in [`micropython/`](https://github.com/Open-BeatBox/Open-BeatBox_Software/tree/main/micropython), together with the PC application (licensed **AGPL-3.0-or-later**).
+- The separate [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware) repository is a **pointer repository only** with no source code and no release of its own.
 - The firmware is developed on the ICM GitLab and reaches GitHub by releases. The developers' current version is **V0.0.rc** ({ref}`software-v00rc`).
 ```
 

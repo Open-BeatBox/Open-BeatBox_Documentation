@@ -22,8 +22,8 @@ The manual is written for people who build and use the box, not only for program
 | Layer | Repository | Licence |
 | --- | --- | --- |
 | Hardware (CAD, circuit boards) | [Open-BeatBox_Hardware](https://github.com/Open-BeatBox/Open-BeatBox_Hardware) | CERN-OHL-S-2.0 |
-| Software (PC application, module firmware, CLI) | [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software) | AGPL-3.0-or-later |
-| Firmware (placeholder; the firmware is in the Software repository) | [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware) | GPL-3.0 |
+| Software & Firmware (PC application, module firmware, CLI) | [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software) | AGPL-3.0-or-later |
+| Firmware (pointer only; firmware lives in `Open-BeatBox_Software/micropython`) | [Open-BeatBox_Firmware](https://github.com/Open-BeatBox/Open-BeatBox_Firmware) | Pointer only (source is AGPL-3.0-or-later in Software) |
 | **Documentation (this repository)**, including the assembly tutorials and Master BOM | [Open-BeatBox_Documentation](https://github.com/Open-BeatBox/Open-BeatBox_Documentation) | CC-BY-4.0 |
 | Website | [Open-BeatBox.github.io](https://github.com/Open-BeatBox/Open-BeatBox.github.io) | AGPL-3.0 |
 
