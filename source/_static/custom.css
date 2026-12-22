@@ -50,3 +50,25 @@
   font-size: 0.9rem;
   padding: 0.65rem 0.8rem;
 }
+
+.jlcpcb-screenshot {
+  border: 1px solid var(--color-foreground-border);
+  border-radius: 0.5rem;
+  margin: 1.25rem 0;
+  padding: 0.75rem;
+  background: var(--color-background-secondary);
+}
+
+.jlcpcb-screenshot img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.jlcpcb-screenshot figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.65rem;
+  color: var(--color-foreground-secondary);
+}

@@ -5,21 +5,21 @@ Open-BEATBox uses **eight circuit-board designs**, all drawn in [KiCad](https://
 All boards are built around the **RP2040** microcontroller and talk over the **CAN bus** using the **MCP25625** controller, and share the same core circuit. Only the parts needed for a board's function are added.
 
 (pcbs-status)=
-## Status of the board files (17 December 2026)
+## Status of the board files (22 December 2026)
 
-```{admonition} Final files, boards not yet made
+```{admonition} Production revision confirmed, boards not yet made
 :class: important
-- The designers (the ICM fab lab) state that the **electronics files are final** at commit `3732b3d` of their GitLab repository (4 December 2026).
-- That commit changes **one board only**, the main-module board `BB_RPI_shield_V1` (see below). The other seven designs, and every `bom.csv` and `positions.csv`, are identical to the files already in the Hardware repository.
-- **No board has been manufactured from the final files yet.** The fab lab is only now able to place the order and a quote is to follow, so the final boards are untested. Treat a board order as a first production run.
-- The `main` branch of the Hardware repository on GitHub holds the revised shield files since 17 December 2026; release `biorxiv-v1` and copies made before that date hold the previous revision. Check which one you have before ordering (next section).
+- The designers (the ICM fab lab) confirmed on 21 December 2026 that **commit `ded4b8e` of their GitLab repository** (18 December 2026) is the revision to manufacture for all eight boards, together with the JLCPCB fabrication and assembly settings recorded in {doc}`ordering-pcbs`.
+- Compared with release `biorxiv-v1`, this incorporates two updates: the **4 December 2026 (`3732b3d`)** main-board pin reassignment (`BB_RPI_shield_V1` only, see below) and the **17–18 December 2026 (`ded4b8e`)** JLCPCB manufacturing corrections across six boards (LCSC part numbers populated, feeder `J501` updated, lighting bottom DB9 connectors `J401`/`J402` added to BOM/placements, main-board light pipe `LG401` removed to be fitted by the user, and Gerber/IPC production files regenerated).
+- **No board has been manufactured from the final files yet.** Treat an order placed now as a first production run.
+- The `main` branch of the Hardware repository on GitHub holds the confirmed `ded4b8e` files since 22 December 2026; release `biorxiv-v1` holds the earlier revision. Check which one you have before ordering (next section) and never mix Gerber, BOM and placement files from different revisions.
 ```
 
-### The main-module board revision of 4 December 2026
+### The main-module board revision (4 December 2026, preserved in `ded4b8e`)
 
-The revision keeps the folder name `BB_RPI_shield_V1`. It touches the board layout (`.kicad_pcb`), the microcontroller sheet (`mcu.kicad_sch`), the Gerber archive and the test netlist. Comparing the two `production/netlist.ipc` files gives exactly two moved signals:
+The revision keeps the folder name `BB_RPI_shield_V1`. On 4 December 2026 (`3732b3d`) it moved two RP2040 signals; the 18 December 2026 (`ded4b8e`) manufacturing update kept the exact same U203 pin assignment and updated BOM/placement entries (`U405` FT234XD `C132158`, `D303`/`D401` `C233383`, and removal of light pipe `LG401`). Comparing `production/netlist.ipc` against release `biorxiv-v1` gives exactly two moved signals:
 
-| Signal | RP2040 pin before | RP2040 pin at `3732b3d` |
+| Signal | RP2040 pin before | RP2040 pin at `3732b3d` / `ded4b8e` |
 | --- | --- | --- |
 | Real-time clock, I²C clock (`I2C_SCL`, to the DS3231) | GPIO9 | **GPIO11** |
 | User button (SW202, through R203) | GPIO11 | **GPIO9** |
@@ -95,10 +95,11 @@ You **do not need KiCad** just to order boards: the `production/` folder is enou
 
 ## Additional components to order
 
-The assembled boards are only part of the electronics. You will also need (see the BOM for exact references and current links):
+The assembled boards are only part of the electronics. You will also need (see the BOM and {doc}`ordering-pcbs` for exact references and current links):
 
 | Item | Reference used in the design |
 | --- | --- |
+| Light pipe (main board `LG401`, 1 per box) | Dialight **515-1049** (`515-1049F`) — ordered and fitted by the user |
 | 12 V power adapter | MEAN WELL **GST60A12-P1J** |
 | Connector for the screen | Molex PicoBlade **15134-0300** |
 | Connector for the tunnel | Molex PicoBlade **15134-0606** |
@@ -108,7 +109,7 @@ The assembled boards are only part of the electronics. You will also need (see t
 | Mini camera | colour mini-HD 700TVL 1/3″ CMOS, 3.6 mm lens (CCTV/FPV type) |
 | USB-C cable | to connect the computer |
 
-Some connectors may not be available from the assembly service and must be ordered separately and soldered by hand.
+If you choose **Top-Side-only** PCB assembly instead of **Both-Sides** assembly for `BB_lighting_V1` and `BB_screen_main_V1`, also order and hand-solder the bottom connectors `D09P24A4PA00LF` (×1/box), `D09S24A4PA00LF` (×1/box) and `M20-7822046` (×4/box), or equivalents ({doc}`ordering-pcbs`).
 
 ## Notes on names and revisions
 

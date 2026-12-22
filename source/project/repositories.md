@@ -59,7 +59,7 @@ Since 17 December 2026 the manual also describes two states of the developers' r
 
 | Developers' reference | What it is | Date | Where the manual uses it |
 | --- | --- | --- | --- |
-| Electronics, commit `3732b3de06b0492acb5cdbed768535dbfaff7d20` | The board files the designers declare final. One change from the published Hardware files: the main-module board | 2026-12-04 | {ref}`pcbs-status`, {doc}`../build/quantities`, {doc}`../hardware/ordering-pcbs` |
+| Electronics, commit `ded4b8e3122fdc50eab23d60d66f0f1b48ab5376` | The production board files confirmed by the designers on 21 December 2026 (builds on `3732b3d` with JLCPCB part numbers and BOM/placement corrections across six boards; synced to Hardware `main` at `87a6b80`) | 2026-12-18 | {ref}`pcbs-status`, {doc}`../build/quantities`, {doc}`../hardware/ordering-pcbs` |
 | Software and firmware, tag `V0.0.rc`, commit `d739cb2e27d4a34e2d4f709d5b1369927a6831e6` | The developers' version "ready for extensive testing" | 2026-12-09 | Notes marked *From V0.0.rc* ({ref}`software-v00rc`) |
 | Mechanics | **Not final**: a last pass is under way | — | {doc}`../hardware/mechanical` |
 

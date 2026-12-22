@@ -16,7 +16,7 @@ This page multiplies what one box needs: the circuit boards, the electronic comp
 | Table | Made from | Version of the source |
 | --- | --- | --- |
 | Boards | `boards_per_box.csv`, written from the table in {doc}`../hardware/pcbs` | The designers' README of the electronics |
-| Electronic components | Each board's `production/bom.csv` | The files declared final by the designers, commit `3732b3d` (4 December 2026). Unmodified copies are kept with the manual; their Git blob identifiers are recorded and checked |
+| Electronic components | Each board's `production/bom.csv` | The production revision confirmed by the designers, commit `ded4b8e` (18 December 2026, confirmed 21 December 2026). Unmodified copies are kept with the manual; their Git blob identifiers are recorded and checked |
 | Master BOM rows | {download}`BOM.csv <assembly-tutorials/BOM.csv>` | The file in this manual ({doc}`bom`) |
 
 The tables are produced by a small script, `tools/quantity_planner.py`, in the Documentation repository. Nothing is typed by hand, and a quantity that is not a whole number is listed rather than interpreted. In short:
@@ -47,7 +47,7 @@ If you order **assembled** boards, the components of the next section come with 
 
 This is the consolidated list of every component in the eight `bom.csv` files, multiplied by the number of boards per box and by the number of boxes.
 
-**How rows are grouped.** A component that has an LCSC part number (the letter C followed by digits) is grouped by that number across boards. A component without one is grouped by its value and footprint. The two kinds are never merged, even when they are visibly the same part: on four boards the *LCSC Part #* column holds a manufacturer reference such as `RP2040` instead of an LCSC number, so the microcontroller appears on two rows (`C2040` for three boards, and "no LCSC number" for the four others). The *Remark* column says so each time. Add such rows together yourself once you have checked that they are the same part.
+**How rows are grouped.** A component that has an LCSC part number (the letter C followed by digits) is grouped by that number across boards. A component without one is grouped by its value and footprint. The two kinds are never merged, even when they are visibly the same part: in commit `ded4b8e`, seven of the eight boards list LCSC numbers for every named component, while `BB_feeder_IRBarrier_V1` still lists manufacturer references (`53048-0310` and `GP1A57HRJ00F`) instead of LCSC numbers, so those two parts appear on separate rows from the other boards. The *Remark* column says so each time. Add such rows together yourself once you have checked that they are the same part. For standard 0603 passives without an LCSC code, the designers confirmed free choice of matching 0603 parts in JLCPCB's library ({doc}`../hardware/ordering-pcbs`).
 
 Values are kept exactly as written in the files: `1µF` and `1uF`, or `10k` and `10kR`, stay on separate rows.
 
