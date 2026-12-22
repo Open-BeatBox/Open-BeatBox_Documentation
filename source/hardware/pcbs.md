@@ -30,7 +30,7 @@ To tell which revision a copy of the files is: open `production/netlist.ipc` in 
 
 ```{admonition} The firmware's pin table does not match the final board
 :class: warning
-The firmware's table of main-module pins (`micropython/libs/bb_pin_map.py`) differs from the final netlist for the clock, the user button, one LED and the memory-card detect line, in V0.0.rc as in the published release. None of these pins is used by the experiment path (serial link and CAN bus match). The comparison is in {doc}`../project/status` (H8); which side will be changed is for the developers to say.
+The firmware's table of main-module pins (`micropython/libs/bb_pin_map.py`) differs from the final netlist for the clock, the user button, one LED and the memory-card detect line, in V0.0.rc as in the published release. None of these pins is used by the experiment path (serial link and CAN bus match). The comparison is in {doc}`../project/status` (H8); a bring-up and pin-map fix patch (tagged **`V0.0.rc-1`**) is planned once the `ded4b8e` boards are produced and received.
 ```
 
 ## The eight boards
@@ -44,9 +44,11 @@ The firmware's table of main-module pins (`micropython/libs/bb_pin_map.py`) diff
 | `BB_screen_main_V1` | 2 | Screens | Drives a 2.8″ TFT screen with touch (ILI9341, Adafruit) over an 8-bit parallel bus; backlight control |
 | `BB_IR_light_curtain_V2_38k` | 6 | Screens and tunnel | Pairs of boards that emit and detect **38 kHz** pulsed infrared beams (insensitive to room light); individual beam states (tunnel) and a combined output (screens) |
 | `BB_tunnel_V1` | 1 | Tunnel | Reads a pair of light-curtain boards to find the direction and speed of movement; Qwiic connector; free pins for expansion |
-| `BB_nosepoke_V1` | 1 | Nosepoke | Infrared photo-interrupter **GP1A57HRJ00F** for nose-poke detection |
+| `BB_nosepoke_V1` | 1 *(optional)* | Nosepoke | Infrared photo-interrupter **GP1A57HRJ00F** for nose-poke detection (**optional — not required by default** for a standard box) |
 
-The quantity of `BB_IR_light_curtain_V2_38k` is 6 because each of the two screens uses two (four in total) and the tunnel uses two. That makes **14 boards per box**. For several boxes, {doc}`../build/quantities` multiplies the boards and their components for 4, 8 and 12 boxes.
+The quantity of `BB_IR_light_curtain_V2_38k` is 6 because each of the two screens uses two (four in total) and the tunnel uses two. That makes **13 boards per standard box** (without the optional nosepoke board), or **14 boards per box** if you include `BB_nosepoke_V1`. For several boxes, {doc}`../build/quantities` multiplies the boards and their components for 4, 8 and 12 boxes.
+
+On `BB_RPI_shield_V1`, the on-board USB-serial bridge (`U405`) is an **`FT234XD`** (LCSC `C132158`), which enumerates as **`FT230X`** on Ubuntu/Linux hosts.
 
 ## How the boards map to the assembly tutorials
 
@@ -103,7 +105,7 @@ The assembled boards are only part of the electronics. You will also need (see t
 | 12 V power adapter | MEAN WELL **GST60A12-P1J** |
 | Connector for the screen | Molex PicoBlade **15134-0300** |
 | Connector for the tunnel | Molex PicoBlade **15134-0606** |
-| DB9 cables (between modules) | RS PRO **EX-011-0.5MTR-BLK** |
+| DB9 cables (between modules) | RS PRO **EX-011-0.5MTR-BLK** — **1 cable per module, MAIN included** (6 per standard box; 7 with optional nosepoke) |
 | 2 × TFT screen | Adafruit **1770** (2.8″ with touch) |
 | Stepper motor | **14HM11-0404S** |
 | Mini camera | colour mini-HD 700TVL 1/3″ CMOS, 3.6 mm lens (CCTV/FPV type) |
