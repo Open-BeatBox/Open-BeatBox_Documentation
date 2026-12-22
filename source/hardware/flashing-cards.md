@@ -34,7 +34,7 @@ To flash a bare module board, connect it with a DB9 cable to the main module (or
 - A **USB data cable** (not a charge-only cable) that fits your board. Many USB-C and micro-USB cables only charge; if nothing at all appears on your computer, try a cable that has already worked with another board.
 - **Power for each module board**: the main module with its 12 V adapter and one DB9 cable (see the box above).
 - The **Software repository** on your computer: [Open-BeatBox_Software](https://github.com/Open-BeatBox/Open-BeatBox_Software) (`git clone --recurse-submodules …`). A *Download ZIP* or a release archive does not contain the two libraries kept as submodules (`beatbox-protocol` and the screen driver); the Software README lists how to fetch them.
-- The **MicroPython** file for the RP2040 boards, a `.uf2` file from [micropython.org/download](https://micropython.org/download/). The firmware was developed on the *Adafruit Feather RP2040* build (`ADAFRUIT_FEATHER_RP2040-20260406-v1.28.0.uf2` was the one in use), which is compatible with the custom boards.
+- The **MicroPython** file for the RP2040 boards: use the `.uf2` file included in the Software repository (`micropython/ADAFRUIT_FEATHER_RP2040-20260406-v1.28.0.uf2`), confirmed by the firmware developer on 22 December 2026 for all boards.
 
 ## One-time setup on your computer
 
@@ -193,9 +193,9 @@ The tool goes through the roles in this order: `MAIN`, `FEEDER`, `NOSEPOKE`, `SC
 
 Leave with `Ctrl+]` or `Ctrl+X`. Write these lines in your lab notebook: they are the record of what the box ran.
 
-```{admonition} MicroPython file: ask before flashing
-:class: warning
-The V0.0.rc documents say that the boards of the developers' own rig do not all run the same MicroPython file: at least one runs a custom build that is not in the repository, and one board ran out of memory at start-up with the file that is in the repository until the screen program was changed to use less. They ask builders to check with them which file to use. Until one file is chosen and published, compare the `mpy=` value of your boards and report a `MemoryError` at start-up.
+```{admonition} MicroPython file confirmed for all boards (22 December 2026)
+:class: note
+Flash the MicroPython `.uf2` included in the Software repository (`micropython/ADAFRUIT_FEATHER_RP2040-20260406-v1.28.0.uf2`) on **all** Open-BEATBox boards, as confirmed by the firmware developer on 22 December 2026 ({doc}`../project/status`, F9). Compare the `mpy=` value printed at start-up across your boards so they stay aligned.
 ```
 
 ## Recommended order for a complete box

@@ -30,7 +30,7 @@ Pick the number of **standard V3 boxes** you're building. Each design is ordered
 <tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_feeder_IRBarrier_V1/production">Feeder pellet sensor</a><small> BB_feeder_IRBarrier_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
 <tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_lighting_V1/production">Lighting ring</a><small> BB_lighting_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
 <tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_tunnel_V1/production">Tunnel controller</a><small> BB_tunnel_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
-<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_nosepoke_V1/production">Nosepoke board</a><small> BB_nosepoke_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
+<tr data-per-box="1"><th scope="row" style="text-align: left"><a href="https://github.com/Open-BeatBox/Open-BeatBox_Hardware/tree/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/BB_nosepoke_V1/production">Nosepoke board <em>(optional)</em></a><small> BB_nosepoke_V1</small></th><td>1</td><td class="bb-count">1</td></tr>
   </tbody></table></div>
   <noscript><p>The total column is shown for one box. Multiply each quantity by the number of boxes you are building.</p></noscript>
 </div>
@@ -61,7 +61,7 @@ Pick the number of **standard V3 boxes** you're building. Each design is ordered
 </script>
 ```
 
-These are the boards you need to build, **not necessarily the quantities the supplier will sell**. JLCPCB usually enforces a minimum PCB quantity (for example, 5 bare boards per design) while allowing a smaller assembled quantity (for example, 2 assembled boards out of 5). Record both numbers so you know how many spares you are paying for. The count includes one nosepoke board per box, which the standard V3 assembly tutorials do not build. For a build without a standard module, check {doc}`pcbs` and {doc}`../build/quantities` rather than guessing which boards to remove.
+These are the boards you need to build, **not necessarily the quantities the supplier will sell**. JLCPCB usually enforces a minimum PCB quantity (for example, 5 bare boards per design) while allowing a smaller assembled quantity (for example, 2 assembled boards out of 5). Record both numbers so you know how many spares you are paying for. The total above (14 boards/box) includes one **optional** nosepoke board (`BB_nosepoke_V1`), which is **not required by default** for a standard V3 box (**13 boards/box**, or **26 boards for two standard boxes** without nosepoke). For a build without another module, check {doc}`pcbs` and {doc}`../build/quantities` rather than guessing which boards to remove.
 
 ## 2. Download the files for your first board
 
@@ -143,7 +143,7 @@ If this is your first BEATBox order, save screenshots of your main-board quote a
 
 - **Light pipe `515-1049`** (Dialight `515-1049F`, **1 per box** for `BB_RPI_shield_V1`, designator `LG401`) — removed from the PCB assembly BOM; order and fit by hand.
 - **Optional bottom connectors** (`D09P24A4PA00LF`, `D09S24A4PA00LF`, `M20-7822046`, or equivalents) **only if** you chose Top-Side-only assembly for `BB_lighting_V1` / `BB_screen_main_V1`.
-- **Displays, power supply, cables, feeder motor and enclosure:** check the {doc}`../build/bom` and the [electronics parts list](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/README.md#additional-components-to-order). The specified standard feeder motor is the [Gotronic 14HM11-0404S](https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm) (code 31115).
+- **Displays, power supply, cables, feeder motor and enclosure:** check the {doc}`../build/bom` and the [electronics parts list](https://github.com/Open-BeatBox/Open-BeatBox_Hardware/blob/87a6b8092e1dd36b6d9167515270c8ff339512f7/electronics/README.md#additional-components-to-order). Order **one DB9 cable per module, MAIN included** (6 cables for a standard box without nosepoke; 7 with nosepoke). The specified standard feeder motor is the [Gotronic 14HM11-0404S](https://www.gotronic.fr/art-moteur-14hm11-0404s-23048.htm) (code 31115).
 
 <details>
 <summary><strong>Quick check before placing the order</strong></summary>

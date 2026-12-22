@@ -4,6 +4,11 @@ Notable changes to the Open-BEATBox manual. Keep entries concise and link to pul
 
 ## Unreleased
 
+- **Firmware & integration confirmations (22 December 2026)** (`status.md`, `flashing-cards.md`, `pcbs.md`, `ordering-pcbs.md`):
+  - Closed `F9`: confirmed the repository `.uf2` (`micropython/ADAFRUIT_FEATHER_RP2040-20260406-v1.28.0.uf2`) for all boards.
+  - Clarified `H5`: hardware USB-serial chip is `FT234XD`, enumerated as `FT230X` on Ubuntu.
+  - Recorded `H8` plan: bring-up + `bb_pin_map.py` fix patch to be tagged `V0.0.rc-1` when `ded4b8e` boards arrive; development moving directly to GitHub `Open-BeatBox_Software`.
+  - Documented `BB_nosepoke_V1` as optional (not required by default; 13 boards/box standard, 14 with nosepoke) and DB9 cable count as 1 per module including MAIN (6 standard, 7 with nosepoke).
 - **Confirmed PCB production revision (`ded4b8e`) and JLCPCB ordering settings** (22 December 2026, following the ICM fab lab's confirmation of 21 December 2026):
   - Refreshed the eight board BOM copies (`source/build/quantities/board-boms/` and `SOURCE.json`) to ICM commit `ded4b8e` (`Open-BeatBox_Hardware` snapshot `87a6b80`) and regenerated all quantity-planner tables (`python tools/quantity_planner.py --check` passes).
   - Updated `source/hardware/ordering-pcbs.md` with the confirmed JLCPCB settings (defaults except **LeadFree HASL** surface finish, **1.6 mm** board thickness across all eight boards, **Both Sides** assembly for `BB_lighting_V1` and `BB_screen_main_V1` with an optional DIY bottom-connector list `D09P24A4PA00LF`/`D09S24A4PA00LF`/`M20-7822046`, free choice of matching 0603 passives, and user-fitted light pipe `515-1049`), added the fab lab's JLCPCB settings reference screenshot (`source/_static/img/jlcpcb-order-settings.png`), and updated links and reviewer facts to `ded4b8e`.
