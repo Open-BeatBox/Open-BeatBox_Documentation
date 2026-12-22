@@ -1,0 +1,39 @@
+name: Documentation CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Verify quantity planner tables
+        run: python tools/quantity_planner.py --check
+
+      - name: Build Sphinx manual (warnings as errors)
+        run: python -m sphinx -W --keep-going -b html -d _build/doctrees source _build/html
+
+      - name: Verify interactive assembly tutorial generator
+        run: python tools/build_interactive_tutorial.py --out _build/beatbox-assembly-tutorial.html

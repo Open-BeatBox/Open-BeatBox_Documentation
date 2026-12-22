@@ -72,3 +72,91 @@
   margin-top: 0.65rem;
   color: var(--color-foreground-secondary);
 }
+
+/* Searchable Master BOM explorer */
+.bom-explorer {
+  margin: 1.25rem 0;
+}
+
+.bom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.bom-input,
+.bom-select {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-foreground-border);
+  border-radius: 0.375rem;
+  background: var(--color-background-primary);
+  color: var(--color-foreground-primary);
+  font-size: 0.9rem;
+}
+
+.bom-input {
+  flex: 1 1 14rem;
+}
+
+.bom-count {
+  font-size: 0.82rem;
+  color: var(--color-foreground-secondary);
+}
+
+.bom-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-foreground-border);
+  border-radius: 0.5rem;
+}
+
+.bom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.bom-table th,
+.bom-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--color-foreground-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bom-table th {
+  background: var(--color-background-secondary);
+  white-space: nowrap;
+}
+
+.bom-table td code,
+.bom-table td:last-child {
+  white-space: nowrap;
+}
+
+.bom-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bom-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bom-badge-draft {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--color-admonition-title--warning, #b45309);
+}
+
+/* Prevent narrow mobile tables from breaking item_id code tokens awkwardly */
+.table-wrapper table td code {
+  white-space: nowrap;
+}

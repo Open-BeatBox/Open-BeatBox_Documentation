@@ -18,10 +18,10 @@ The current module documents are marked `0.1-draft` and have not yet been assign
 | Module | Scope | Guide |
 | --- | --- | --- |
 | Water bottle mount (`MOD-BMT`) | Bracket preparation and enclosure mounting | {doc}`Open guide <assembly-tutorials/modules/mod-bmt-assembly>` |
-| Feeder (`MOD-FDR`) | Housing, motor, rotor, PCBs, and cabling | {doc}`Open guide <assembly-tutorials/modules/mod-fdr-aseembly>` |
-| Light ring (`MOD-LGT`) | Housing, PCB, cap, and diffuser | {doc}`Open guide <assembly-tutorials/modules/mod-lgt>` |
+| Feeder (`MOD-FDR`) | Housing, motor, rotor, PCBs, and cabling | {doc}`Open guide <assembly-tutorials/modules/mod-fdr-assembly>` |
+| Light ring (`MOD-LGT`) | Housing, PCB, cap, and diffuser | {doc}`Open guide <assembly-tutorials/modules/mod-lgt-assembly>` |
 | Photobeam gate (`MOD-PBG`) | Passage, IR boards, controller, cabling, and covers | {doc}`Open guide <assembly-tutorials/modules/mod-pbg-assembly>` |
-| Screen (`MOD-SCR`) | Touchscreen, controller PCB, IR boards, cabling, and housing | {doc}`Open guide <assembly-tutorials/modules/mod-scr-assembly>` |
+| Screen (`MOD-SCR`) | Displays, infrared light-curtain boards, controller PCB, cabling, and housing | {doc}`Open guide <assembly-tutorials/modules/mod-scr-assembly>` |
 
 ## Recommended workflow
 
@@ -45,8 +45,8 @@ assembly-tutorials/tutorials_index
 assembly-tutorials/conventions
 assembly-tutorials/modules/mod-frm-assembly
 assembly-tutorials/modules/mod-bmt-assembly
-assembly-tutorials/modules/mod-fdr-aseembly
-assembly-tutorials/modules/mod-lgt
+assembly-tutorials/modules/mod-fdr-assembly
+assembly-tutorials/modules/mod-lgt-assembly
 assembly-tutorials/modules/mod-pbg-assembly
 assembly-tutorials/modules/mod-scr-assembly
 ```
