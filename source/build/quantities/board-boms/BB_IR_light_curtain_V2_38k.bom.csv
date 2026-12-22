@@ -2,7 +2,7 @@
 "C1, C2",0603,2,1µF,
 "C101, C102",0603,2,100nF,
 "D1, D2, D3, D4",1206,4,DY-IRS3216176-3T-09,C7470733
-J1,Conn_Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal,1,Conn_01x06,
+J1,Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal,1,53048-0610,C161598
 J2,Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal,1,Conn_Picoblade_Molex_53048-0310,C505275
 "R1, R2",0603,2,20k,
 R3,0603,1,10k,

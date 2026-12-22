@@ -6,7 +6,7 @@
     8,
     12
   ],
-  "electronics_source_commit": "3732b3de06b0492acb5cdbed768535dbfaff7d20",
+  "electronics_source_commit": "ded4b8e3122fdc50eab23d60d66f0f1b48ab5376",
   "boards": [
     {
       "board": "BB_RPI_shield_V1",
@@ -52,19 +52,19 @@
   "board_bom_summary": [
     {
       "board": "BB_RPI_shield_V1",
-      "bom_rows": 51,
-      "rows_with_lcsc_number": 26,
-      "rows_with_other_text_in_lcsc_column": 2,
-      "rows_with_empty_lcsc_column": 23,
-      "components_per_board": 122,
+      "bom_rows": 50,
+      "rows_with_lcsc_number": 28,
+      "rows_with_other_text_in_lcsc_column": 0,
+      "rows_with_empty_lcsc_column": 22,
+      "components_per_board": 121,
       "rows_where_quantity_differs_from_designator_count": 0
     },
     {
       "board": "BB_feeder_main_V1",
       "bom_rows": 41,
-      "rows_with_lcsc_number": 0,
-      "rows_with_other_text_in_lcsc_column": 22,
-      "rows_with_empty_lcsc_column": 19,
+      "rows_with_lcsc_number": 23,
+      "rows_with_other_text_in_lcsc_column": 0,
+      "rows_with_empty_lcsc_column": 18,
       "components_per_board": 93,
       "rows_where_quantity_differs_from_designator_count": 0
     },
@@ -79,18 +79,18 @@
     },
     {
       "board": "BB_lighting_V1",
-      "bom_rows": 33,
-      "rows_with_lcsc_number": 17,
-      "rows_with_other_text_in_lcsc_column": 1,
+      "bom_rows": 35,
+      "rows_with_lcsc_number": 20,
+      "rows_with_other_text_in_lcsc_column": 0,
       "rows_with_empty_lcsc_column": 15,
-      "components_per_board": 89,
+      "components_per_board": 91,
       "rows_where_quantity_differs_from_designator_count": 0
     },
     {
       "board": "BB_screen_main_V1",
       "bom_rows": 28,
-      "rows_with_lcsc_number": 0,
-      "rows_with_other_text_in_lcsc_column": 17,
+      "rows_with_lcsc_number": 17,
+      "rows_with_other_text_in_lcsc_column": 0,
       "rows_with_empty_lcsc_column": 11,
       "components_per_board": 66,
       "rows_where_quantity_differs_from_designator_count": 0
@@ -98,9 +98,9 @@
     {
       "board": "BB_IR_light_curtain_V2_38k",
       "bom_rows": 13,
-      "rows_with_lcsc_number": 7,
+      "rows_with_lcsc_number": 8,
       "rows_with_other_text_in_lcsc_column": 0,
-      "rows_with_empty_lcsc_column": 6,
+      "rows_with_empty_lcsc_column": 5,
       "components_per_board": 27,
       "rows_where_quantity_differs_from_designator_count": 0
     },
@@ -115,11 +115,11 @@
     },
     {
       "board": "BB_nosepoke_V1",
-      "bom_rows": 30,
-      "rows_with_lcsc_number": 0,
-      "rows_with_other_text_in_lcsc_column": 15,
+      "bom_rows": 31,
+      "rows_with_lcsc_number": 16,
+      "rows_with_other_text_in_lcsc_column": 0,
       "rows_with_empty_lcsc_column": 15,
-      "components_per_board": 68,
+      "components_per_board": 71,
       "rows_where_quantity_differs_from_designator_count": 0
     }
   ],
@@ -128,12 +128,24 @@
       "lcsc": "C2040",
       "value": "RP2040",
       "footprint": "QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
-      "per_box": 3
+      "per_box": 7
+    },
+    {
+      "lcsc": "C38437",
+      "value": "A4988",
+      "footprint": "QFN-28-1EP_5x5mm_P0.5mm_EP3.1x3.1mm",
+      "per_box": 1
     },
     {
       "lcsc": "C70381",
       "value": "S8411R-45R",
       "footprint": "Harwin-S8411-45R",
+      "per_box": 1
+    },
+    {
+      "lcsc": "C75752",
+      "value": "Conn-DB9_D09P24A4PA00LF",
+      "footprint": "Conn_DB9_D09P24A4PA00LF",
       "per_box": 1
     },
     {
@@ -146,7 +158,7 @@
       "lcsc": "C88419",
       "value": "MIC5504-3.3YM5",
       "footprint": "SOT-23-5",
-      "per_box": 9
+      "per_box": 13
     },
     {
       "lcsc": "C91145",
@@ -158,19 +170,25 @@
       "lcsc": "C97521",
       "value": "W25Q128JVS",
       "footprint": "SOIC-8_W25Q128JV",
-      "per_box": 3
+      "per_box": 7
     },
     {
       "lcsc": "C128609",
       "value": "MMBZ27VCLT1G",
       "footprint": "SOT-23",
-      "per_box": 6
+      "per_box": 14
+    },
+    {
+      "lcsc": "C132158",
+      "value": "FT234XD",
+      "footprint": "WDFN-12-1EP_3x3mm_P0.45mm_EP1.7x2.5mm",
+      "per_box": 1
     },
     {
       "lcsc": "C141882",
       "value": "Conn-DB9_D09S33E4PA00LF",
       "footprint": "Conn_DB9_D09S33E4PA00LF",
-      "per_box": 2
+      "per_box": 6
     },
     {
       "lcsc": "C160404",
@@ -182,31 +200,43 @@
       "lcsc": "C161598",
       "value": "53048-0610",
       "footprint": "Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal",
-      "per_box": 2
+      "per_box": 8
     },
     {
       "lcsc": "C168855",
       "value": "74LVC1T45",
       "footprint": "SOT-363_SC-70-6",
+      "per_box": 2
+    },
+    {
+      "lcsc": "C183530",
+      "value": "Conn-DB9_D09S24A4PA00LF",
+      "footprint": "Conn_DB9_D09S24A4PA00LF",
       "per_box": 1
     },
     {
       "lcsc": "C184944",
       "value": "MCP25625-E/SS",
       "footprint": "SSOP-28_5.3x10.2mm_P0.65mm",
-      "per_box": 3
+      "per_box": 7
+    },
+    {
+      "lcsc": "C233383",
+      "value": "TVS_ESD5Z12T1G",
+      "footprint": "D_SOD-523",
+      "per_box": 4
     },
     {
       "lcsc": "C343989",
       "value": "TVS_ESD5Z5.0T1G",
       "footprint": "D_SOD-523",
-      "per_box": 9
+      "per_box": 18
     },
     {
       "lcsc": "C393939",
       "value": "Conn_USB-C_USB4105-GF-A",
       "footprint": "Conn_USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-      "per_box": 4
+      "per_box": 8
     },
     {
       "lcsc": "C426704",
@@ -227,15 +257,27 @@
       "per_box": 3
     },
     {
+      "lcsc": "C494839",
+      "value": "EEE-FN1V680UP",
+      "footprint": "EEE-FN1V680UP",
+      "per_box": 1
+    },
+    {
       "lcsc": "C505275",
       "value": "Conn_Picoblade_Molex_53048-0310",
       "footprint": "Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal",
-      "per_box": 6
+      "per_box": 11
     },
     {
       "lcsc": "C722469",
       "value": "DS3231S",
       "footprint": "SOIC-16W_7.5x10.3mm_P1.27mm",
+      "per_box": 1
+    },
+    {
+      "lcsc": "C919627",
+      "value": "GP1A57HRJ00F",
+      "footprint": "SHARP-GP1A57HRJ00F",
       "per_box": 1
     },
     {
@@ -248,7 +290,7 @@
       "lcsc": "C1870467",
       "value": "CSTNE16M0VH3L000R0",
       "footprint": "Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm",
-      "per_box": 3
+      "per_box": 7
     },
     {
       "lcsc": "C2070789",
@@ -269,16 +311,22 @@
       "per_box": 1
     },
     {
+      "lcsc": "C2757925",
+      "value": "Conn_Screw_Terminal_04_P3.5",
+      "footprint": "Conn_DB125-3.5-4P-GN-S",
+      "per_box": 1
+    },
+    {
       "lcsc": "C2837587",
       "value": "Conn_BNC_KH-BNC50-3511",
       "footprint": "KH-BNC50-3511",
-      "per_box": 1
+      "per_box": 2
     },
     {
       "lcsc": "C2869734",
       "value": "LM66100DCK",
       "footprint": "SOT-363_SC-70-6",
-      "per_box": 2
+      "per_box": 4
     },
     {
       "lcsc": "C3742816",
@@ -290,7 +338,7 @@
       "lcsc": "C5252984",
       "value": "LED_150060GS75000",
       "footprint": "0603",
-      "per_box": 4
+      "per_box": 8
     },
     {
       "lcsc": "C5342047",
@@ -308,7 +356,7 @@
       "lcsc": "C6784997",
       "value": "LED_150060YS75000",
       "footprint": "0603",
-      "per_box": 3
+      "per_box": 7
     },
     {
       "lcsc": "C7470733",
@@ -317,16 +365,22 @@
       "per_box": 24
     },
     {
+      "lcsc": "C7499336",
+      "value": "M20-7822046",
+      "footprint": "Placeholder",
+      "per_box": 4
+    },
+    {
       "lcsc": "C18078070",
       "value": "SW_TL3305AF160QG",
       "footprint": "SW_Push_TL3305",
-      "per_box": 9
+      "per_box": 21
     },
     {
       "lcsc": "C19077344",
       "value": "Conn-DB9_D09P33E4PA00LF",
       "footprint": "Conn_DB9_D09P33E4PA00LF",
-      "per_box": 2
+      "per_box": 6
     },
     {
       "lcsc": "C20345394",
@@ -338,13 +392,13 @@
       "lcsc": "C20625731",
       "value": "Crystal_ABM8-272-T3",
       "footprint": "Crystal_SMD_Abracon_ABM8",
-      "per_box": 3
+      "per_box": 7
     },
     {
       "lcsc": "C22440024",
       "value": "TVS_ESD5Z3.3T5G",
       "footprint": "D_SOD-523",
-      "per_box": 4
+      "per_box": 8
     },
     {
       "lcsc": "C41361375",
@@ -546,12 +600,6 @@
     },
     {
       "lcsc": "",
-      "value": "515-1049F",
-      "footprint": "Lightpipe_Dialight_515-1049F",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
       "value": "56k",
       "footprint": "0603",
       "per_box": 1
@@ -576,44 +624,8 @@
     },
     {
       "lcsc": "",
-      "value": "74LVC1T45",
-      "footprint": "SOT-363_SC-70-6",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
       "value": "91k",
       "footprint": "0603",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
-      "value": "A4988",
-      "footprint": "QFN-28-1EP_5x5mm_P0.5mm_EP3.1x3.1mm",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
-      "value": "Conn-DB9_D09P33E4PA00LF",
-      "footprint": "Conn_DB9_D09P33E4PA00LF",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "Conn-DB9_D09S33E4PA00LF",
-      "footprint": "Conn_DB9_D09S33E4PA00LF",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "Conn_01x06",
-      "footprint": "Conn_Molex_PicoBlade_53048-0610_1x06_P1.25mm_Horizontal",
-      "per_box": 6
-    },
-    {
-      "lcsc": "",
-      "value": "Conn_BNC_KH-BNC50-3511",
-      "footprint": "KH-BNC50-3511",
       "per_box": 1
     },
     {
@@ -624,105 +636,9 @@
     },
     {
       "lcsc": "",
-      "value": "Conn_Picoblade_Molex_53048-0310",
-      "footprint": "Conn_Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal",
-      "per_box": 5
-    },
-    {
-      "lcsc": "",
-      "value": "Conn_Screw_Terminal_04_P3.5",
-      "footprint": "TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
-      "value": "Conn_USB-C_USB4105-GF-A",
-      "footprint": "Conn_USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "Crystal_ABM8-272-T3",
-      "footprint": "Crystal_SMD_Abracon_ABM8",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "CSTNE16M0VH3L000R0",
-      "footprint": "Resonator_SMD_Murata_CSTxExxV-3Pin_3.0x1.1mm",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "EEE-FN1V680UP",
-      "footprint": "EEE-FN1V680UP",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
-      "value": "FT234XD",
-      "footprint": "WDFN-12-1EP_3x3mm_P0.45mm_EP1.7x2.5mm",
-      "per_box": 1
-    },
-    {
-      "lcsc": "",
       "value": "GP1A57HRJ00F",
       "footprint": "SHARP-GP1A57HRJ00F",
-      "per_box": 2
-    },
-    {
-      "lcsc": "",
-      "value": "LED_150060GS75000",
-      "footprint": "0603",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "LED_150060YS75000",
-      "footprint": "0603",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "LM66100DCK",
-      "footprint": "SOT-363_SC-70-6",
-      "per_box": 2
-    },
-    {
-      "lcsc": "",
-      "value": "M20-7822046",
-      "footprint": "Placeholder",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "MCP25625-E/SS",
-      "footprint": "SSOP-28_5.3x10.2mm_P0.65mm",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "MIC5504-3.3YM5",
-      "footprint": "SOT-23-5",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "MMBZ27VCLT1G",
-      "footprint": "SOT-23",
-      "per_box": 8
-    },
-    {
-      "lcsc": "",
-      "value": "RP2040",
-      "footprint": "QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "SW_TL3305AF160QG",
-      "footprint": "SW_Push_TL3305",
-      "per_box": 12
+      "per_box": 1
     },
     {
       "lcsc": "",
@@ -734,31 +650,7 @@
       "lcsc": "",
       "value": "TestPoint",
       "footprint": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
-      "per_box": 3
-    },
-    {
-      "lcsc": "",
-      "value": "TVS_ESD5Z12T1G",
-      "footprint": "D_SOD-523",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "TVS_ESD5Z3.3T5G",
-      "footprint": "D_SOD-523",
-      "per_box": 4
-    },
-    {
-      "lcsc": "",
-      "value": "TVS_ESD5Z5.0T1G",
-      "footprint": "D_SOD-523",
-      "per_box": 9
-    },
-    {
-      "lcsc": "",
-      "value": "W25Q128JVS",
-      "footprint": "SOIC-8_W25Q128JV",
-      "per_box": 4
+      "per_box": 6
     }
   ],
   "master_bom": [
@@ -1096,11 +988,11 @@
     }
   ],
   "facts": {
-    "distinct_electronic_components": 106,
-    "components_grouped_by_lcsc_number": 38,
-    "components_grouped_by_value_and_footprint": 68,
+    "distinct_electronic_components": 88,
+    "components_grouped_by_lcsc_number": 47,
+    "components_grouped_by_value_and_footprint": 41,
     "boards_per_box": 14,
-    "component_placements_per_box": 744,
+    "component_placements_per_box": 748,
     "master_bom": {
       "rows_total": 84,
       "blank_rows": 29,
